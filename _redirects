@@ -1,0 +1,12 @@
+/en-us /index.html 200
+/en-us/* /index.html 200
+/vi-vn /index.html 200
+/vi-vn/* /index.html 200
+/zh-cn /index.html 200
+/zh-cn/* /index.html 200
+/ru-ru /index.html 200
+/ru-ru/* /index.html 200
+/th-th /index.html 200
+/th-th/* /index.html 200
+/fr-fr /index.html 200
+/fr-fr/* /index.html 200

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeoU Studio — Independent Software Studio</title>
+    <meta
+      name="description"
+      content="MeoU Studio is an independent software studio building practical, lightweight apps and tools since 2025."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/favicon.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("meou-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var slugMap = {
+            "en-us": "en",
+            "vi-vn": "vi",
+            "zh-cn": "zh-CN",
+            "ru-ru": "ru",
+            "th-th": "th",
+            "fr-fr": "fr"
+          };
+          var m = (window.location.pathname || "").match(/^\/(en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)(?:\/|$)/i);
+          var lang = m ? slugMap[m[1].toLowerCase()] : localStorage.getItem("meou-lang") || "en";
+          document.documentElement.setAttribute("lang", lang);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+    <link rel="stylesheet" href="/styles/views.css" />
+  </head>
+  <body>
+    <a class="skip-link" id="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="/en-us" class="brand-link" data-route="home" aria-label="MeoU Studio">
+          <span class="brand-mark" id="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name" id="brand-name">MeoU Studio</span>
+        </a>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+          <div class="nav-track" id="nav-track">
+            <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+            <a href="/en-us" class="nav-item" data-route="home">Home</a>
+            <a href="/en-us/products" class="nav-item" data-route="products">Products</a>
+            <a href="/en-us/legal" class="nav-item" data-route="legal">Legal</a>
+            <a href="/en-us/terms" class="nav-item" data-route="terms">Terms</a>
+            <a href="/en-us/about" class="nav-item" data-route="about">About</a>
+            <a href="/en-us/talent" class="nav-item" data-route="talent">Talent</a>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-picker" id="lang-picker">
+            <button
+              type="button"
+              class="lang-trigger"
+              id="lang-trigger"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label="Select language"
+            ></button>
+            <div class="lang-menu" id="lang-menu" role="listbox" hidden></div>
+          </div>
+
+          <button
+            type="button"
+            class="icon-pill-btn theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch theme"
+            aria-pressed="false"
+          ></button>
+
+          <button
+            type="button"
+            class="icon-pill-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav-sheet"
+          ></button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-sheet" id="mobile-nav-sheet" hidden>
+        <nav class="mobile-nav-list" id="mobile-nav-list" aria-label="Mobile navigation">
+          <a href="/en-us" class="mobile-nav-item" data-route="home">Home</a>
+          <a href="/en-us/products" class="mobile-nav-item" data-route="products">Products</a>
+          <a href="/en-us/legal" class="mobile-nav-item" data-route="legal">Project Legal</a>
+          <a href="/en-us/terms" class="mobile-nav-item" data-route="terms">Terms & Conditions</a>
+          <a href="/en-us/about" class="mobile-nav-item" data-route="about">About & Contact</a>
+          <a href="/en-us/talent" class="mobile-nav-item" data-route="talent">Talent</a>
+        </nav>
+        <div class="mobile-lang-group">
+          <div class="mobile-lang-label" id="mobile-lang-label">Language</div>
+          <div class="mobile-lang-grid" id="mobile-lang-grid"></div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main" tabindex="-1"></main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <div
+      class="modal-backdrop"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-sheet" id="modal-sheet">
+        <div class="modal-scroll" id="modal-scroll"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/data/studio.js" defer></script>
+    <script src="/data/projects.js" defer></script>
+    <script src="/data/talent.js" defer></script>
+    <script src="/locales/en.js" defer></script>
+    <script src="/locales/vi.js" defer></script>
+    <script src="/locales/zh-CN.js" defer></script>
+    <script src="/locales/ru.js" defer></script>
+    <script src="/locales/th.js" defer></script>
+    <script src="/locales/fr.js" defer></script>
+    <script src="/js/i18n.js" defer></script>
+    <script src="/js/icons.js" defer></script>
+    <script src="/js/views.js" defer></script>
+    <script src="/js/modal.js" defer></script>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,556 @@
+window.MEOU_LOCALES = window.MEOU_LOCALES || {};
+window.MEOU_LOCALES.fr = {
+  meta: {
+    code: "fr",
+    label: "Français",
+    short: "FR",
+    htmlLang: "fr",
+    dateLocale: "fr-FR"
+  },
+  titleSuffix: "Studio logiciel indépendant",
+  nav: {
+    home: "Accueil",
+    products: "Produits",
+    legal: "Mentions",
+    legalFull: "Dossiers juridiques",
+    terms: "Conditions",
+    termsFull: "Conditions générales",
+    about: "À propos",
+    aboutFull: "À propos & Contact",
+    talent: "Talent",
+    mainAria: "Navigation principale",
+    mobileAria: "Navigation mobile",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
+    themeToLight: "Passer au mode clair",
+    themeToDark: "Passer au mode sombre",
+    langAria: "Choisir la langue",
+    langTitle: "Langue",
+    skipToMain: "Aller au contenu principal"
+  },
+  home: {
+    heroTagline: "Des logiciels légers et fiables pour le quotidien.",
+    ctaProducts: "Découvrir les produits",
+    ctaAbout: "À propos de MeoU Studio",
+    dockAria: "Gamme de produits",
+    dockViewPrefix: "Voir ",
+    featuredTitle: "À la une",
+    seeAll: "Voir tous les produits",
+    approachTitle: "Approche",
+    legalCta: "Dossiers juridiques par projet",
+    principles: [
+      {
+        index: "01",
+        title: "Léger",
+        description:
+          "Résoudre un besoin concret proprement, sans fonctionnalités superflues et avec un faible impact système."
+      },
+      {
+        index: "02",
+        title: "Fiable",
+        description:
+          "Conçu pour un usage quotidien stable, une bonne compatibilité et une maintenance durable."
+      },
+      {
+        index: "03",
+        title: "Transparent",
+        description:
+          "Chaque produit dispose de sa licence, de ses conditions d'utilisation et de notes claires sur les données."
+      }
+    ]
+  },
+  products: {
+    title: "Produits",
+    lead: "Applications, outils d'automatisation et utilitaires conçus et maintenus par MeoU Studio.",
+    filterAria: "Filtrer les projets par statut",
+    filterAll: "Tous",
+    filterInProgress: "En cours",
+    filterCompleted: "Terminés",
+    showingCount: "Affichage de {count} sur {total} projets",
+    emptyState: "Aucun projet ne correspond à ce statut pour le moment.",
+    statusCompleted: "Terminé",
+    statusInProgress: "En cours",
+    viewDetails: "Voir les détails",
+    gridFootnote:
+      "* Les conditions personnelles et non commerciales s'appliquent aux distributions et à la marque MeoU Studio ; le code open source d'origine (GridCraft / WordCraft) reste sous MIT / Apache-2.0."
+  },
+  legal: {
+    title: "Dossiers juridiques",
+    lead: "Licences, droits d'auteur, cadre d'utilisation et confidentialité synchronisés directement depuis le catalogue.",
+    selectProjectAria: "Sélectionner un projet",
+    emptyState: "Aucune donnée juridique disponible.",
+    updatedAt: "Dernière mise à jour : {date}",
+    viewProduct: "Voir le produit",
+    licenseLabel: "Licence",
+    copyrightLabel: "Titulaire des droits",
+    scopeLabel: "Cadre d'utilisation",
+    emailLabel: "Support du projet",
+    missingData: "Non précisé",
+    secTerms: "Conditions propres au produit",
+    secPrivacy: "Autorisations et confidentialité",
+    secCommercial: "Licence commerciale et demandes",
+    secWarranty: "Exonération de garantie et risques",
+    secThirdParty: "Mentions tierces et licences",
+    copyBtn: "Copier le dossier",
+    copiedToast: "Dossier juridique de {name} copié.",
+    generalTermsLink: "Conditions générales",
+    copyLabels: {
+      license: "Licence",
+      scope: "Cadre d'utilisation",
+      owner: "Titulaire des droits",
+      supportEmail: "Email de support",
+      legalEmail: "Email juridique",
+      terms: "Conditions d'utilisation",
+      privacy: "Confidentialité",
+      commercial: "Licence commerciale",
+      warranty: "Limitation de garantie",
+      thirdParty: "Mentions tierces",
+      updated: "Mis à jour"
+    }
+  },
+  terms: {
+    title: "Conditions générales",
+    lead: "Règles générales régissant l'accès au site et l'utilisation des logiciels, applications web et extensions publiés par MeoU Studio.",
+    tocAria: "Table des matières",
+    tocTitle: "Sommaire",
+    lastUpdated: "Dernière mise à jour : {date}",
+    sections: [
+      {
+        id: "scope",
+        title: "Champ d'application et acceptation",
+        content: [
+          "Les présentes conditions encadrent l'accès au site MeoU Studio ainsi que le téléchargement, l'installation et l'utilisation de tous ses produits : CapShot, ExGrid, WordGrid, MeoU Note, MeoU Voice et MeoU Magic.",
+          "En utilisant un produit, vous acceptez ces conditions générales ainsi que le dossier juridique propre au projet. En cas de désaccord, veuillez cesser toute utilisation."
+        ]
+      },
+      {
+        id: "license",
+        title: "Licence personnelle et non commerciale",
+        content: [
+          "Sauf composants open source tiers soumis à leur propre licence, les binaires, ajouts, interfaces, marques et ressources distribués par MeoU Studio sont concédés uniquement pour un usage personnel, éducatif ou de recherche non commerciale.",
+          "Toute commercialisation sans accord écrit préalable de MeoU Studio est interdite : revente, location, intégration dans une offre payante, déploiement professionnel lucratif, monétisation publicitaire ou frais de redistribution.",
+          "Pour toute demande de licence commerciale ou de déploiement en entreprise, contactez legal.meoustudio@meou.com."
+        ]
+      },
+      {
+        id: "restrictions",
+        title: "Usages interdits",
+        content: [
+          "Il est interdit de copier ou redistribuer les installateurs MeoU Studio sous un autre nom, d'usurper la paternité ou de supprimer les mentions de droit d'auteur et marques.",
+          "Il est interdit de contourner les protections techniques, d'effectuer de la rétro-ingénierie sur les éléments propriétaires ou d'utiliser les produits à des fins illicites."
+        ]
+      },
+      {
+        id: "ip",
+        title: "Droits d'auteur, marques et tiers",
+        content: [
+          "Le nom MeoU Studio, les logos, icônes, interfaces, documentations et développements originaux appartiennent à MeoU Studio. L'utilisation n'entraîne aucun transfert de propriété intellectuelle.",
+          "Certains produits intègrent des bibliothèques open source, des projets communautaires (GridCraft et WordCraft par ArtCraft Team sous MIT / Apache-2.0) ou des services tiers (YouTube IFrame API, Firebase), régis par leurs propres conditions."
+        ]
+      },
+      {
+        id: "privacy",
+        title: "Données, vie privée et stockage local",
+        content: [
+          "La majorité des outils MeoU Studio fonctionnent localement (local-first) et conservent fichiers, réglages et notes directement sur votre appareil.",
+          "Lorsqu'une application utilise des autorisations de navigateur, le cloud ou le réseau (MeoU Magic, MeoU Voice), le périmètre exact figure dans son dossier juridique."
+        ]
+      },
+      {
+        id: "warranty",
+        title: "Limitation de responsabilité et garantie",
+        content: [
+          "Tous les produits sont fournis « en l'état » (as-is), sans garantie expresse ou implicite de disponibilité continue ou d'adéquation à un usage particulier.",
+          "Dans la mesure permise par la loi, MeoU Studio décline toute responsabilité en cas de perte de données, de préjudice direct ou indirect ou d'interruption liés à l'utilisation, à des conflits matériels, au vidage du navigateur ou à des sources non officielles."
+        ]
+      },
+      {
+        id: "termination",
+        title: "Résiliation de la licence",
+        content: [
+          "Le droit d'usage personnel et non commercial prend fin automatiquement en cas de violation des présentes conditions ou du dossier du produit.",
+          "Vous devrez alors cesser d'utiliser et supprimer les copies des éléments propriétaires de MeoU Studio (sans affecter les droits distincts des auteurs open source d'origine)."
+        ]
+      },
+      {
+        id: "changes",
+        title: "Mises à jour et contact juridique",
+        content: [
+          "MeoU Studio peut modifier ces conditions à tout moment. La version révisée s'applique dès la date affichée ci-dessus.",
+          "Pour les questions juridiques ou licences commerciales : legal.meoustudio@meou.com. Pour le support général : meoustudio@meou.com ou l'adresse dédiée à chaque produit."
+        ]
+      }
+    ]
+  },
+  about: {
+    heading: "À propos de MeoU Studio",
+    lead: "Fondé en 2025, MeoU Studio est un studio logiciel indépendant bâti et animé par une seule personne — né d'une envie simple : créer des outils qu'on aime vraiment ouvrir chaque jour.",
+    chapters: [
+      {
+        label: "Origine · 2025",
+        title: "Né de petites frictions du quotidien",
+        paragraphs: [
+          "MeoU Studio n'est pas né d'un grand plan d'affaires, mais de moments ordinaires devant un écran : capturer et flouter vite une zone sans attendre un logiciel lourd ; ouvrir un bloc-notes épuré pour écrire aussitôt ; taper un raccourci plutôt que répéter le même paragraphe ; utiliser un tableur ou un traitement de texte fluide sans abonnement.",
+          "Quand les outils existants semblaient trop chargés, j'ai commencé à écrire les miens. Un petit utilitaire en a appelé un autre jusqu'à former une gamme cohérente dédiée aux besoins concrets."
+        ]
+      },
+      {
+        label: "Méthode",
+        title: "Un seul créateur, de l'idée à l'installateur",
+        paragraphs: [
+          "Chez MeoU Studio, chaque étape passe entre les mêmes mains : conception, design d'interface, code, optimisation, empaquetage, documentation juridique et retours utilisateurs. Travailler en solo demande de la mesure, mais chaque détail reste intentionnel.",
+          "Plutôt que d'empiler les fonctions, chaque version répond à deux questions : la tâche devient-elle plus rapide et apaisée, et le logiciel respecte-t-il vos ressources et votre vie privée ?"
+        ]
+      },
+      {
+        label: "La gamme",
+        title: "Chaque outil couvre un moment de la journée",
+        paragraphs: [
+          "CapShot rend la capture et l'annotation instantanées. ExGrid et WordGrid privilégient tableurs et documents rapides en local sous Windows 11. MeoU Note offre un espace calme dans le navigateur. MeoU Magic allège la saisie répétitive. Et MeoU Voice transforme un PC ou une TV en salon karaoké piloté au téléphone via le Wi-Fi local.",
+          "Six outils différents, une même règle : régler un problème proprement, rester stable, accessible et discret."
+        ]
+      }
+    ],
+    closing:
+      "Si un outil MeoU Studio vous est utile — ou si vous repérez un petit défaut — écrivez via les canaux ci-dessous. Chaque message est lu directement au studio.",
+    facts: [
+      { label: "Fondation", value: "2025" },
+      { label: "Modèle", value: "Studio solo" },
+      { label: "Priorité", value: "Applications & utilitaires concrets" }
+    ],
+    contactHeading: "Contacts",
+    contactSub:
+      "Choisissez le canal adapté pour vos questions, signalements de bugs, droits d'auteur ou licences commerciales.",
+    openLink: "Ouvrir le lien",
+    copyBtn: "Copier",
+    copiedToast: "{label} copié.",
+    copyFallbackError: "Copie automatique impossible.",
+    appEmailHeading: "Emails de support par produit",
+    contacts: {
+      email: {
+        label: "Email général",
+        note: "Support général, retours et échanges"
+      },
+      "legal-email": {
+        label: "Juridique & licences",
+        note: "Droits d'auteur, réclamations et licences commerciales"
+      },
+      github: {
+        label: "GitHub",
+        note: "Profil développeur, dépôts publics et suivi de bugs"
+      },
+      facebook: {
+        label: "Facebook",
+        note: "Contact direct et actualités des versions"
+      }
+    }
+  },
+  modal: {
+    highlightsTitle: "Points clés",
+    licenseLabel: "Licence",
+    supportEmailLabel: "Email de support",
+    updatedLabel: "Mise à jour juridique",
+    closeAria: "Fermer la fenêtre",
+    closeBtn: "Fermer",
+    legalLink: "Dossier juridique",
+    githubLink: "GitHub",
+    placeholderToast:
+      "Ce lien est un espace réservé — mettez-le à jour dans data/projects.js.",
+    linkLabels: {
+      default: "Ouvrir le projet",
+      download: "Télécharger",
+      openApp: "Ouvrir l'app",
+      downloadExt: "Télécharger l'extension",
+      website: "Site dédié"
+    }
+  },
+  footer: {
+    tagline:
+      "MeoU Studio est un studio logiciel indépendant créant des applications et outils pratiques depuis 2025.",
+    navTitle: "Navigation",
+    legalTitle: "Mentions projets",
+    contactTitle: "Contact",
+    copyright:
+      "© {range} {name}. Tous droits réservés selon la licence de chaque projet.",
+    termsLink: "Conditions générales"
+  },
+  talent: {
+    role: "Data Engineer · Fondateur, MeoU Studio",
+    bio: [
+      "Chez MeoU Studio, Huy définit l'orientation des produits et développe directement chaque version, du design jusqu'à la mise en ligne.",
+      "En parallèle de son poste de Data Engineer chez Việt Mỹ SSU, il a été Senior Developer chez DIGI-TEXX Vietnam et Team Leader sur des projets e-commerce chez Concentrix Vietnam pendant quatre ans. Ce parcours opérationnel lui donne une approche directe et attentive aux détails : il privilégie des outils simples, stables et faciles à prendre en main plutôt que des systèmes inutilement complexes."
+    ],
+    skillsTitle: "Expertises & compétences",
+    skills: [
+      {
+        title: "Ingénierie des données & pipelines",
+        description:
+          "Conception de flux de données, normalisation et contrôle qualité au service du reporting et des métiers.",
+        items: ["Data Pipelines", "ETL / Transformation", "Qualité des données", "Reporting"]
+      },
+      {
+        title: "Développement logiciel & automatisation",
+        description:
+          "Création d'applications desktop et web légères, d'extensions navigateur et d'outils d'automatisation de bout en bout.",
+        items: ["Apps desktop & web", "Extensions", "Automatisation", "Architecture"]
+      },
+      {
+        title: "Opérations & leadership",
+        description:
+          "Quatre ans à la tête d'équipes e-commerce — relier les freins opérationnels à des solutions techniques concrètes.",
+        items: ["Team Leadership", "Opérations e-commerce", "Optimisation", "Livraison produit"]
+      }
+    ],
+    timelineTitle: "Parcours professionnel",
+    timeline: [
+      {
+        id: "concentrix",
+        period: "2021 – 2025",
+        label: "Team Leader — Projets e-commerce",
+        org: "Concentrix Vietnam",
+        description:
+          "Encadrement d'équipe opérationnelle e-commerce, suivi qualité, optimisation des flux et création d'outils internes réduisant les tâches manuelles."
+      },
+      {
+        id: "meou-studio",
+        period: "2025 – Présent",
+        label: "Fondateur & développeur indépendant",
+        org: "MeoU Studio",
+        description:
+          "Création de MeoU Studio pour concevoir, publier et maintenir de bout en bout une gamme d'applications desktop, d'outils web et d'extensions."
+      },
+      {
+        id: "digi-texx",
+        period: "2026",
+        label: "Senior Developer",
+        org: "DIGI-TEXX Vietnam",
+        description:
+          "Développement logiciel, automatisation et optimisation des chaînes de traitement de données pour les opérations de l'entreprise."
+      },
+      {
+        id: "viet-my-ssu",
+        period: "Actuel",
+        label: "Data Engineer",
+        org: "Việt Mỹ SSU",
+        description:
+          "Construction et exploitation de pipelines de données, standardisation des jeux de données et fiabilisation des systèmes de reporting."
+      }
+    ]
+  },
+  projects: {
+    capshot: {
+      tags: ["Windows 11", "Captures", "Annotation"],
+      shortDescription:
+        "Une application de capture d'écran ultra-légère pour Windows 11. Instantanée au lancement, avec tous les outils pour annoter et flouter vos infos sensibles.",
+      longDescription: [
+        "CapShot permet de capturer une zone libre, tout l'écran ou une seule fenêtre avec un simple raccourci. Discrète et très légère, elle ne ralentit pas votre PC et répond immédiatement.",
+        "Aussitôt après la capture, une barre translucide permet d'ajouter des flèches, encadrer un passage, surligner, écrire un texte lisible ou flouter numéros et mots de passe avant de partager ou d'enregistrer."
+      ],
+      shortLicense: "Non commercial",
+      highlights: [
+        "Capture d'une zone (avec loupe 8× et aperçu couleur), plein écran ou fenêtre active.",
+        "Flèches, cadres, texte soigné, surligneur sans assombrir les lettres et flou fluide.",
+        "Très légère, réactive sur tous les PC, 7 langues incluses et installation simple."
+      ],
+      legal: {
+        license: "Usage personnel uniquement — Non commercial",
+        usageScope: "Usage personnel, éducatif et recherche non commerciale",
+        copyrightOwner: "MeoU Studio",
+        terms: [
+          "Vous pouvez télécharger, installer et utiliser CapShot gratuitement à des fins personnelles, éducatives ou non commerciales.",
+          "Toute commercialisation sans accord écrit de MeoU Studio est interdite : revente, intégration payante, publicité, frais d'installation ou déploiement commercial.",
+          "Il est interdit de supprimer les mentions de droit d'auteur ou de redistribuer l'installateur sous un autre nom."
+        ],
+        privacyNote: [
+          "CapShot fonctionne localement sur Windows 11, sans WebView, sans compte et sans télémétrie.",
+          "Les réglages sont enregistrés dans config.toml. Les captures ne sont enregistrées dans Pictures\\CapShot ou copiées qu'à votre demande."
+        ],
+        commercialNote:
+          "Pour demander une licence commerciale ou d'entreprise, écrivez à legal.meoustudio@meou.com.",
+        warrantyNote:
+          "Fourni « en l'état ». Les contenus protégés par DRM, jeux en plein écran exclusif et écrans UAC peuvent être bloqués par Windows.",
+        thirdPartyNotice:
+          "Note d'historique : des versions antérieures incluaient un fichier LICENSE GPL-3.0. Les copies déjà distribuées restent soumises à leur licence initiale ; les nouvelles distributions suivent les conditions personnelles et non commerciales ci-dessus."
+      }
+    },
+    exgrid: {
+      tags: ["Windows 11", "Tableur", "Bureautique"],
+      shortDescription:
+        "Un tableur rapide et familier pour Windows 11. Ouvre vos fichiers Excel sans accroc, gère formules et graphiques et exporte en PDF sans abonnement.",
+      longDescription: [
+        "ExGrid offre des repères familiers pour vos tableaux du quotidien — budgets personnels, suivi de dépenses ou fichiers de travail. Ouvrez et enregistrez directement vos fichiers Excel (.xlsx) et CSV, ou exportez des PDF nets prêts à imprimer.",
+        "Tout fonctionne directement sur votre ordinateur, avec un défilement fluide et des calculs rapides même sur de grands tableaux, sans compte ni abonnement."
+      ],
+      shortLicense: "Non commercial*",
+      highlights: [
+        "Ouvre et enregistre Excel (.xlsx) et CSV directement, lit les anciens fichiers et exporte en PDF.",
+        "Plus de 500 formules courantes, tris et filtres rapides, tableaux de synthèse et 17 graphiques.",
+        "Thèmes clair/sombre et fonctionnement local sans création de compte."
+      ],
+      legal: {
+        license:
+          "Usage personnel non commercial pour la partie MeoU Studio (GridCraft d'origine : MIT / Apache-2.0)",
+        usageScope: "Usage personnel, éducatif et non commercial (distribution MeoU Studio)",
+        copyrightOwner:
+          "MeoU Studio (distribution et marque) · GridCraft © 2026 ArtCraft Team",
+        terms: [
+          "L'installateur MSI, la marque, le logo et les ajouts propres à MeoU Studio dans ExGrid sont réservés à un usage personnel, éducatif ou non commercial.",
+          "Toute commercialisation, revente ou utilisation professionnelle sans accord écrit préalable est interdite.",
+          "Ne retirez pas les mentions d'origine et n'usurpez pas les marques ExGrid et MeoU Studio."
+        ],
+        privacyNote: [
+          "ExGrid traite les classeurs en local, sans compte, sans serveur de licence et sans télémétrie.",
+          "Les journaux de diagnostic sont conservés localement dans %APPDATA%\\ExGrid\\logs et peuvent être supprimés manuellement."
+        ],
+        commercialNote:
+          "Pour toute demande commerciale concernant la distribution ou la marque ExGrid, écrivez à legal.meoustudio@meou.com.",
+        warrantyNote:
+          "Fourni « en l'état ». Le MSI utilise un certificat auto-signé MeoU Studio pouvant déclencher SmartScreen. Sauvegardez toujours vos fichiers importants.",
+        thirdPartyNotice:
+          "ExGrid repose sur le projet open source GridCraft d'ArtCraft Team (MIT ou Apache-2.0). Les restrictions non commerciales s'appliquent uniquement à la distribution et à la marque MeoU Studio."
+      }
+    },
+    wordgrid: {
+      tags: ["Windows 11", "Documents", "Bureautique"],
+      shortDescription:
+        "Un traitement de texte fluide pour Windows 11. Ouvrez et enregistrez vos fichiers Word, mettez en page facilement, révisez et exportez en PDF.",
+      longDescription: [
+        "WordGrid propose un espace calme et familier pour rédiger rapports, contrats, mémoires ou courriers. Marges, tableaux, images, en-têtes/pieds de page et sommaire automatique sont à portée de main.",
+        "Compatible avec les formats courants (.docx, anciens .doc, .rtf, .txt…), il exporte des PDF propres pour le partage et fonctionne entièrement hors ligne sans compte."
+      ],
+      shortLicense: "Non commercial*",
+      highlights: [
+        "Ouverture et sauvegarde Word (.docx), lecture d'anciens .doc et export PDF de qualité.",
+        "Mise en page complète : styles, tableaux, images, sommaire automatique, notes et références.",
+        "Commentaires, suivi des modifications, publipostage par liste et mode hors ligne."
+      ],
+      legal: {
+        license:
+          "Usage personnel non commercial pour la partie MeoU Studio (WordCraft d'origine : MIT / Apache-2.0)",
+        usageScope: "Usage personnel, éducatif et non commercial (distribution MeoU Studio)",
+        copyrightOwner:
+          "MeoU Studio (distribution et marque) · WordCraft © 2026 ArtCraft Team",
+        terms: [
+          "L'installateur MSI, le logo WordGrid et les personnalisations MeoU Studio sont réservés à un usage personnel, éducatif ou non commercial.",
+          "Toute commercialisation, revente ou utilisation en entreprise sans autorisation écrite est interdite.",
+          "Ne retirez pas les mentions de droit d'auteur et ne détournez pas les marques WordGrid et MeoU Studio."
+        ],
+        privacyNote: [
+          "WordGrid traite les documents localement sans compte. Réglages, dictionnaire, récupérations et journaux résident dans %APPDATA%\\WordGrid.",
+          "Rien n'est envoyé automatiquement. Des requêtes HTTPS ne partent que si vous activez les mises à jour ou téléchargez des langues/polices."
+        ],
+        commercialNote:
+          "Pour toute licence commerciale, contactez legal.meoustudio@meou.com.",
+        warrantyNote:
+          "Fourni « en l'état ». Le MSI est signé par un certificat auto-signé CN=MeoU Studio. Vérifiez les métadonnées d'auteur dans les commentaires avant partage.",
+        thirdPartyNotice:
+          "WordGrid dérive de WordCraft open source par ArtCraft Team (MIT ou Apache-2.0). Les restrictions non commerciales ne visent que la distribution et la marque MeoU Studio."
+      }
+    },
+    "meou-note": {
+      tags: ["Navigateur", "Notes", "Concentration"],
+      shortDescription:
+        "Un bloc-notes en ligne épuré : ouvrez votre navigateur et écrivez tout de suite. Sans inscription, multi-onglets, images incluses et sauvegarde locale.",
+      longDescription: [
+        "MeoU Note est pensé pour noter des idées, listes de tâches ou textes longs sans publicité ni menus encombrants. Son interface claire inclut un mode plein écran sans distraction.",
+        "Chaque note est sauvegardée automatiquement sur votre navigateur. Téléchargez-la en fichier texte ou sauvegardez tout en un clic dès que vous changez d'appareil."
+      ],
+      shortLicense: "Non commercial",
+      highlights: [
+        "Plusieurs notes en onglets, recherche rapide et mode d'écriture sans distraction.",
+        "Texte gras/italique, listes et insertion d'images redimensionnables dans la page.",
+        "5 polices lisibles, modes clair/sombre, téléchargement texte et sauvegarde complète facile."
+      ],
+      legal: {
+        license: "Usage personnel uniquement — Non commercial",
+        usageScope: "Notes personnelles, études et usage non commercial",
+        copyrightOwner: "MeoU Studio",
+        terms: [
+          "Vous pouvez utiliser MeoU Note gratuitement dans votre navigateur pour vos notes personnelles et non commerciales.",
+          "Toute copie, rebranding, revente ou exploitation commerciale sans accord écrit est interdite.",
+          "Vos textes et images vous appartiennent intégralement."
+        ],
+        privacyNote: [
+          "MeoU Note est une application web statique sans connexion ni base de données serveur.",
+          "Les notes sont stockées dans le localStorage du navigateur ; pensez à exporter régulièrement une sauvegarde JSON."
+        ],
+        commercialNote:
+          "Pour un usage commercial ou un hébergement privé, contactez legal.meoustudio@meou.com.",
+        warrantyNote:
+          "Hébergé sur Render et fourni « en l'état ». MeoU Studio décline toute responsabilité en cas de suppression du cache du navigateur.",
+        thirdPartyNotice:
+          "Charge des polices open source depuis Google Fonts (JetBrains Mono, Inter, Fira Code, Newsreader)."
+      }
+    },
+    "meou-voice": {
+      tags: ["Karaoké", "Maison", "Wi-Fi"],
+      shortDescription:
+        "Une appli karaoké et musique sur PC ou TV : chacun sur le même Wi-Fi scanne le QR code au téléphone pour choisir les chansons en direct.",
+      longDescription: [
+        "MeoU Voice transforme un ordinateur ou une télévision en espace karaoké simple, sans boîtier ni réglage complexe. L'écran principal affiche la vidéo et un QR code ; proches et amis connectés au même Wi-Fi le scannent pour ouvrir la télécommande.",
+        "Tout le monde peut chercher des chansons, remplir la file d'attente, faire passer un titre en premier, régler le volume, enchaîner en douceur et activer un score ludique en fin de morceau."
+      ],
+      shortLicense: "Non commercial",
+      highlights: [
+        "Connexion rapide par QR code et code de salle — réservée aux téléphones du même Wi-Fi.",
+        "Recherche YouTube, ajout à la file et réorganisation des titres en direct depuis le téléphone.",
+        "Transitions fluides, fond coloré selon la pochette, annonce du prochain titre et score karaoké."
+      ],
+      legal: {
+        license: "Usage personnel uniquement — Non commercial",
+        usageScope: "Divertissement personnel, familial et petits groupes non commerciaux",
+        copyrightOwner: "MeoU Studio",
+        terms: [
+          "MeoU Voice peut être lancé gratuitement sur un réseau domestique à des fins non commerciales.",
+          "Toute exploitation commerciale (bars karaoké, cafés, restaurants, événements payants) ou revente sans accord écrit est interdite.",
+          "La lecture via YouTube IFrame API doit respecter les conditions de YouTube et les lois sur le droit d'auteur."
+        ],
+        privacyNote: [
+          "Le serveur tourne en local sur le PC hôte, restreint aux plages IP LAN privées avec un PIN de salle, sans compte.",
+          "Les recherches, miniatures et flux vidéo passent par YouTube selon sa propre politique de confidentialité."
+        ],
+        commercialNote:
+          "Pour les lieux commerciaux ou événements publics, écrivez à legal.meoustudio@meou.com.",
+        warrantyNote:
+          "Fourni « en l'état ». Dépend de YouTube et de la configuration du pare-feu local. MeoU Studio ne détient pas les contenus YouTube.",
+        thirdPartyNotice:
+          "Intègre YouTube IFrame Player API ainsi que Node.js, React et Socket.IO. YouTube est une marque de Google LLC."
+      }
+    },
+    "meou-magic": {
+      tags: ["Extension navigateur", "Raccourcis texte", "Gain de temps"],
+      shortDescription:
+        "Une extension pratique qui transforme quelques lettres en paragraphe complet — idéal pour gagner du temps sur les messages, emails et formulaires.",
+      longDescription: [
+        "Si vous retapez sans cesse une adresse, un RIB, une salutation ou des réponses types, MeoU Magic le fait en une seconde. Créez le raccourci une seule fois et tapez-le sur presque n'importe quel site pour voir le texte apparaître.",
+        "Vous pouvez insérer la date du jour ou le texte copié automatiquement, et vous connecter si vous souhaitez retrouver vos raccourcis sur un autre ordinateur."
+      ],
+      shortLicense: "Non commercial",
+      highlights: [
+        "Tapez un court raccourci pour développer une phrase ou un paragraphe sur presque tous les sites.",
+        "Insertion automatique de la date, de l'heure ou du texte copié pour remplir vos formulaires plus vite.",
+        "Connexion email ou Google facultative pour synchroniser entre vos ordinateurs et suivre le temps gagné."
+      ],
+      legal: {
+        license: "Usage personnel uniquement — Non commercial",
+        usageScope: "Productivité personnelle, éducative et non commerciale",
+        copyrightOwner: "MeoU Studio",
+        terms: [
+          "Vous pouvez installer et utiliser MeoU Magic gratuitement à titre personnel, éducatif ou non commercial.",
+          "La revente, la redistribution modifiée ou l'intégration commerciale sans autorisation écrite est interdite.",
+          "Vous demeurez responsable du contenu de vos modèles."
+        ],
+        privacyNote: [
+          "Autorisations Manifest V3 : storage, clipboardRead (variables presse-papiers), scripting & <all_urls> (détection dans les champs de saisie), identity (connexion Google), offscreen et alarms.",
+          "En cas de connexion, vos modèles sont synchronisés via Google Firebase uniquement entre vos appareils."
+        ],
+        commercialNote:
+          "Pour une licence équipe ou entreprise, contactez legal.meoustudio@meou.com.",
+        warrantyNote:
+          "Fourni « en l'état ». Les sites avec CSP stricte peuvent limiter l'expansion. Évitez de stocker mots de passe ou données bancaires en clair.",
+        thirdPartyNotice:
+          "Utilise Google Firebase et Google Sign-In. Remarque : l'interface interne mentionne encore « FFQ Team » et pourra être unifiée sous MeoU Studio ultérieurement."
+      }
+    }
+  }
+};
