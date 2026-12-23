@@ -96,7 +96,7 @@ window.MEOU_PROJECTS = [
     version: "v1.5.0",
     icon: "/assets/icons/meou-magic.webp",
     contactEmail: "meoumagic.meoustudio@meou.com",
-    link: "https://pub-31e1e0d923854542ae4699fa843ad89c.r2.dev/MeoU%20Studio/MeoU%20Magic/MeoU.Magic.zip",
+    link: "https://pub-31e1e0d923854542ae4699fa843ad89c.r2.dev/MeoU%20Studio/MeoU%20Magic/MeoU%20Magic.zip",
     linkLabelKey: "downloadExt",
     websiteUrl: "https://meoumagic.onrender.com/",
     websiteLabelKey: "website",
