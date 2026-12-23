@@ -1,5 +1,6 @@
 window.MEOU_STUDIO = {
   name: "MeoU Studio",
+  siteUrl: "https://meoustudio.onrender.com",
   logo: "/assets/icons/meou-studio.webp",
   foundedYear: 2025,
   copyrightRange: "2025–2026",

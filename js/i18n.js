@@ -291,6 +291,7 @@ window.MeoUI18n = (function () {
 
     return {
       name: base.name || "MeoU Studio",
+      siteUrl: base.siteUrl || "",
       logo: base.logo,
       foundedYear: base.foundedYear || 2025,
       copyrightRange: base.copyrightRange || "2025–2026",

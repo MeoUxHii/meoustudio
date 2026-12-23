@@ -6,6 +6,16 @@
   var header = document.getElementById("site-header");
   var skipLink = document.getElementById("skip-link");
   var metaRobots = document.getElementById("meta-robots");
+  var metaDescription = document.getElementById("meta-description");
+  var linkCanonical = document.getElementById("link-canonical");
+  var ogTitle = document.getElementById("og-title");
+  var ogDescription = document.getElementById("og-description");
+  var ogUrl = document.getElementById("og-url");
+  var ogImage = document.getElementById("og-image");
+  var ogLocale = document.getElementById("og-locale");
+  var twitterTitle = document.getElementById("twitter-title");
+  var twitterDescription = document.getElementById("twitter-description");
+  var twitterImage = document.getElementById("twitter-image");
   var main = document.getElementById("main-content");
   var footer = document.getElementById("site-footer");
   var brandMark = document.getElementById("brand-mark");
@@ -460,6 +470,100 @@
     window.addEventListener("scroll", termsScrollHandler, { passive: true });
   }
 
+  function updateSeoMeta(studio, pageTitle, titleParam) {
+    var dict = i18n.getDict();
+    var siteOrigin = (studio.siteUrl || "https://meoustudio.onrender.com").replace(/\/+$/, "");
+    var seoRoute = state.route;
+    var seoParam =
+      seoRoute === "product" || seoRoute === "uninstall" ? titleParam : null;
+    var canonicalPath = i18n.buildPath(seoRoute, seoParam);
+    var canonicalUrl = siteOrigin + canonicalPath;
+
+    var description = (studio.heroTagline || "") + (dict.footer && dict.footer.tagline ? " " + dict.footer.tagline : "");
+    var imagePath = studio.logo || "/assets/icons/meou-studio.webp";
+
+    if (seoRoute === "products" && dict.products && dict.products.lead) {
+      description = dict.products.lead;
+    } else if (seoRoute === "product") {
+      var prod = getProjectById(titleParam);
+      if (prod) {
+        if (prod.shortDescription) description = prod.shortDescription;
+        if (Array.isArray(prod.screens) && prod.screens.length > 0 && prod.screens[0].src) {
+          imagePath = prod.screens[0].src;
+        } else if (prod.icon) {
+          imagePath = prod.icon;
+        }
+      }
+    } else if (seoRoute === "legal" && dict.legal && dict.legal.lead) {
+      description = dict.legal.lead;
+    } else if (seoRoute === "terms" && dict.terms && dict.terms.lead) {
+      description = dict.terms.lead;
+    } else if (seoRoute === "about" && dict.about && dict.about.lead) {
+      description = dict.about.lead;
+    } else if (seoRoute === "uninstall" && dict.uninstall && dict.uninstall.lead) {
+      description = dict.uninstall.lead;
+    }
+
+    description = String(description || "").trim();
+    var imageUrl = /^https?:\/\//i.test(imagePath) ? imagePath : siteOrigin + imagePath;
+    var ogLocaleMap = {
+      en: "en_US",
+      vi: "vi_VN",
+      "zh-CN": "zh_CN",
+      ru: "ru_RU",
+      th: "th_TH",
+      fr: "fr_FR"
+    };
+
+    if (metaDescription && description) {
+      metaDescription.setAttribute("content", description);
+    }
+    if (linkCanonical) {
+      linkCanonical.setAttribute("href", canonicalUrl);
+    }
+    if (ogTitle) ogTitle.setAttribute("content", pageTitle);
+    if (ogDescription && description) ogDescription.setAttribute("content", description);
+    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+    if (ogImage) ogImage.setAttribute("content", imageUrl);
+    if (ogLocale) ogLocale.setAttribute("content", ogLocaleMap[i18n.getLocale()] || "en_US");
+    if (twitterTitle) twitterTitle.setAttribute("content", pageTitle);
+    if (twitterDescription && description) {
+      twitterDescription.setAttribute("content", description);
+    }
+    if (twitterImage) twitterImage.setAttribute("content", imageUrl);
+
+    var oldLinks = document.head.querySelectorAll("link[data-seo-hreflang]");
+    oldLinks.forEach(function (node) {
+      node.parentNode.removeChild(node);
+    });
+
+    if (seoRoute !== "uninstall") {
+      var locales = i18n.getAvailableLocales();
+      var hreflangMap = {
+        en: "en-US",
+        vi: "vi-VN",
+        "zh-CN": "zh-CN",
+        ru: "ru-RU",
+        th: "th-TH",
+        fr: "fr-FR"
+      };
+      locales.forEach(function (meta) {
+        var link = document.createElement("link");
+        link.setAttribute("rel", "alternate");
+        link.setAttribute("hreflang", hreflangMap[meta.code] || meta.htmlLang || meta.code);
+        link.setAttribute("href", siteOrigin + i18n.buildPath(seoRoute, seoParam, meta.code));
+        link.setAttribute("data-seo-hreflang", "true");
+        document.head.appendChild(link);
+      });
+      var xDefault = document.createElement("link");
+      xDefault.setAttribute("rel", "alternate");
+      xDefault.setAttribute("hreflang", "x-default");
+      xDefault.setAttribute("href", siteOrigin + i18n.buildPath(seoRoute, seoParam, "en"));
+      xDefault.setAttribute("data-seo-hreflang", "true");
+      document.head.appendChild(xDefault);
+    }
+  }
+
   function renderCurrentRoute(scrollTop, animate) {
     var studio = getStudio();
     var projects = getProjects();
@@ -511,6 +615,8 @@
       state.route === "home"
         ? studio.name + " — " + (dict.titleSuffix || "Studio")
         : getRouteTitle(state.route, titleParam) + " — " + studio.name;
+
+    updateSeoMeta(studio, document.title, titleParam);
 
     updateNavActiveState();
     if (scrollTop) {
