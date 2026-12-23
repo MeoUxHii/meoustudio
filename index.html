@@ -8,6 +8,7 @@
       name="description"
       content="MeoU Studio is an independent software studio building practical, lightweight apps and tools since 2025."
     />
+    <meta name="robots" id="meta-robots" content="index, follow" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/icons/favicon.png" />
@@ -63,7 +64,6 @@
             <a href="/en-us/legal" class="nav-item" data-route="legal">Legal</a>
             <a href="/en-us/terms" class="nav-item" data-route="terms">Terms</a>
             <a href="/en-us/about" class="nav-item" data-route="about">About</a>
-            <a href="/en-us/talent" class="nav-item" data-route="talent">Talent</a>
           </div>
         </nav>
 
@@ -107,7 +107,6 @@
           <a href="/en-us/legal" class="mobile-nav-item" data-route="legal">Project Legal</a>
           <a href="/en-us/terms" class="mobile-nav-item" data-route="terms">Terms & Conditions</a>
           <a href="/en-us/about" class="mobile-nav-item" data-route="about">About & Contact</a>
-          <a href="/en-us/talent" class="mobile-nav-item" data-route="talent">Talent</a>
         </nav>
         <div class="mobile-lang-group">
           <div class="mobile-lang-label" id="mobile-lang-label">Language</div>
@@ -121,23 +120,29 @@
     <footer class="site-footer" id="site-footer"></footer>
 
     <div
-      class="modal-backdrop"
-      id="project-modal"
+      class="lightbox-backdrop"
+      id="image-lightbox"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="modal-title"
+      aria-label="Screenshot preview"
       hidden
     >
-      <div class="modal-sheet" id="modal-sheet">
-        <div class="modal-scroll" id="modal-scroll"></div>
-      </div>
+      <button
+        type="button"
+        class="icon-pill-btn lightbox-close"
+        id="lightbox-close"
+        aria-label="Close preview"
+      ></button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <script src="/data/studio.js" defer></script>
     <script src="/data/projects.js" defer></script>
-    <script src="/data/talent.js" defer></script>
     <script src="/locales/en.js" defer></script>
     <script src="/locales/vi.js" defer></script>
     <script src="/locales/zh-CN.js" defer></script>

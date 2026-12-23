@@ -17,7 +17,6 @@ window.MEOU_LOCALES["zh-CN"] = {
     termsFull: "服务条款与条件",
     about: "关于",
     aboutFull: "关于与联系",
-    talent: "团队",
     mainAria: "主导航",
     mobileAria: "移动导航",
     menuOpen: "打开导航菜单",
@@ -68,8 +67,19 @@ window.MEOU_LOCALES["zh-CN"] = {
     statusCompleted: "已完成",
     statusInProgress: "开发中",
     viewDetails: "查看详情",
-    gridFootnote:
-      "* 个人非商业许可仅适用于 MeoU Studio 的发行版本与品牌内容；上游开源代码（GridCraft / WordCraft）仍遵循原 MIT / Apache-2.0 许可。"
+    gridFootnote: "* 个人非商业许可仅适用于 MeoU Studio 的发行版本与品牌内容；上游开源代码（GridCraft / WordCraft）仍遵循原 MIT / Apache-2.0 许可。"
+  },
+  productPage: {
+    notFound: "未找到该产品。",
+    backToProducts: "全部产品",
+    overviewTitle: "概览",
+    featuresTitle: "主要功能",
+    detailsTitle: "快速信息",
+    supportLabel: "支持邮箱",
+    moreTitle: "MeoU Studio 更多产品",
+    legalFootnote: "适用范围：{scope}。完整条款、上游声明与隐私说明请参阅",
+    legalFootnoteDefault: "完整条款、上游声明与隐私说明请参阅",
+    legalLink: "项目法律档案"
   },
   legal: {
     title: "项目法律档案",
@@ -208,12 +218,20 @@ window.MEOU_LOCALES["zh-CN"] = {
         ]
       }
     ],
-    closing:
-      "如果您觉得某款工具帮上了忙，或者发现了影响体验的小问题，欢迎通过下方渠道联系。每一条反馈都会由工作室直接阅读。",
+    closing: "如果您觉得某款工具帮上了忙，或者发现了影响体验的小问题，欢迎通过下方渠道联系。每一条反馈都会由工作室直接阅读。",
     facts: [
-      { label: "成立年份", value: "2025" },
-      { label: "运营模式", value: "独立工作室" },
-      { label: "核心方向", value: "实用应用与工具" }
+      {
+        label: "成立年份",
+        value: "2025"
+      },
+      {
+        label: "运营模式",
+        value: "独立工作室"
+      },
+      {
+        label: "核心方向",
+        value: "实用应用与工具"
+      }
     ],
     contactHeading: "联系方式",
     contactSub: "欢迎按需求选择对应渠道进行产品交流、反馈问题或咨询商业授权。",
@@ -267,67 +285,26 @@ window.MEOU_LOCALES["zh-CN"] = {
     copyright: "© {range} {name}。按各项目许可证保留相关权利。",
     termsLink: "服务条款与条件"
   },
-  talent: {
-    role: "数据工程师 · MeoU Studio 创始人",
-    bio: [
-      "在 MeoU Studio，Huy 负责产品方向，并亲自参与从界面设计到最终发布的全部开发工作。",
-      "除目前在 Việt Mỹ SSU 担任数据工程师外，他曾在 DIGI-TEXX Vietnam 担任高级开发工程师，并在 Concentrix Vietnam 担任 4 年电商项目团队负责人。一线运营经历养成了他务实、直接、注重细节的做事习惯：相比堆砌复杂架构，他更愿意做精简、稳定且上手即用的工具。"
-    ],
-    skillsTitle: "核心专长与技能",
-    skills: [
-      {
-        title: "数据工程与管道",
-        description: "设计数据流、标准化与治理业务数据集，保障报表及业务系统的数据可靠性。",
-        items: ["数据管道", "ETL / 转换", "数据质量", "报表系统"]
-      },
-      {
-        title: "软件开发与自动化",
-        description: "独立构建轻巧的桌面应用、网页应用、浏览器插件及内部自动化工具。",
-        items: ["桌面与网页应用", "浏览器扩展", "流程自动化", "系统设计"]
-      },
-      {
-        title: "运营与团队管理",
-        description: "拥有 4 年电商项目运营带队经验，能够从一线痛点出发落地务实的技术方案。",
-        items: ["团队管理", "电商运营", "流程优化", "产品交付"]
-      }
-    ],
-    timelineTitle: "职业经历",
-    timeline: [
-      {
-        id: "concentrix",
-        period: "2021 – 2025",
-        label: "团队负责人 — 电商项目部",
-        org: "Concentrix Vietnam",
-        description: "带领电商项目运营团队，保障服务质量指标，优化流程并开发内部工具以减少重复手动操作。"
-      },
-      {
-        id: "meou-studio",
-        period: "2025 – 至今",
-        label: "创始人兼独立开发者",
-        org: "MeoU Studio",
-        description: "创立 MeoU Studio，按统一标准设计、开发并维护一系列桌面应用、网页工具与浏览器扩展。"
-      },
-      {
-        id: "digi-texx",
-        period: "2026",
-        label: "高级开发工程师",
-        org: "DIGI-TEXX Vietnam",
-        description: "负责企业软件开发、自动化方案设计与数据处理系统优化，支撑核心业务交付。"
-      },
-      {
-        id: "viet-my-ssu",
-        period: "现在",
-        label: "数据工程师",
-        org: "Việt Mỹ SSU",
-        description: "构建与维护数据管道，标准化数据集并提升内部报表与业务流程的数据稳定性。"
-      }
-    ]
+  uninstall: {
+    pageTitle: "感谢使用 {name}",
+    heading: "感谢你曾使用 {name}。",
+    message1: "感谢你在过去的时间里体验 {name}。应用已从设备移除，未来若仍有需要，随时欢迎回来。",
+    message2: "如果有哪里用着不顺手或遇到了小问题，欢迎留下一句简短反馈，帮助后续版本做得更好。",
+    emailSubject: "关于 {name} 的反馈",
+    feedbackBtn: "发送反馈",
+    homeLink: "返回 MeoU Studio",
+    reinstallLink: "随时重新安装"
   },
   projects: {
     capshot: {
-      tags: ["Windows 11", "截图工具", "快速标注"],
-      shortDescription:
-        "专为 Windows 11 打造的超轻巧截图应用。秒开即用，截完即可直接标注、高亮或模糊隐私信息。",
+      tags: [
+        "Windows 11",
+        "截图工具",
+        "快速标注"
+      ],
+      platform: "Windows 11",
+      delivery: "Windows 安装包 (.msi)，无需管理员权限",
+      shortDescription: "专为 Windows 11 打造的超轻巧截图应用。秒开即用，截完即可直接标注、高亮或模糊隐私信息。",
       longDescription: [
         "CapShot 让你用熟悉的热键快速截取屏幕任意区域、全屏或单个窗口。它安静地待在系统角落，几乎不占用内存，需要时立刻响应。",
         "截图完成后，简洁的毛玻璃工具栏随即出现，你可以画箭头、框选重点、荧光高亮、输入清晰文字，或模糊电话号码与密码，然后一键复制分享或保存为图片。"
@@ -337,6 +314,42 @@ window.MEOU_LOCALES["zh-CN"] = {
         "支持区域截图（含 8 倍放大镜与取色）、全屏截图和单个活动窗口截图。",
         "内置箭头、方框、清晰文字输入、不遮挡字迹的高亮笔与平滑模糊画笔。",
         "体积轻巧、运行流畅不拖慢电脑，支持 7 种语言并可轻松安装。"
+      ],
+      features: [
+        {
+          title: "三种截图模式",
+          description: "支持区域截图（附 8 倍放大镜与取色）、全屏截图以及单个活动窗口截图。"
+        },
+        {
+          title: "清晰标注工具",
+          description: "截图后无需切换软件，即可画箭头、框选重点、输入文字和荧光高亮。"
+        },
+        {
+          title: "一笔模糊隐私",
+          description: "分享前快速模糊电话、地址、邮箱或密码等敏感内容。"
+        },
+        {
+          title: "轻巧且随时响应",
+          description: "秒开不占内存，支持 7 种界面语言并可按用户干净安装。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "Windows 11（22H2 及以上，64 位）"
+        },
+        {
+          label: "安装方式",
+          value: "轻巧 .msi 安装包（约 1.5 MB），无需管理员权限"
+        },
+        {
+          label: "界面语言",
+          value: "支持 7 种语言（默认越南语）"
+        },
+        {
+          label: "输出方式",
+          value: "复制到剪贴板或直接保存至 Pictures\\CapShot"
+        }
       ],
       legal: {
         license: "仅限个人使用 — 非商业许可",
@@ -351,18 +364,25 @@ window.MEOU_LOCALES["zh-CN"] = {
           "CapShot 在 Windows 11 本地运行，不含 WebView、无需账号且不发送遥测数据。",
           "设置与快捷键保存于本地 config.toml；截图仅在您主动操作时写入 Pictures\\CapShot 或剪贴板。"
         ],
-        commercialNote:
-          "如需企业或商业授权，请发送使用场景与规模说明至 legal.meoustudio@meou.com。",
-        warrantyNote:
-          "软件按“现状”提供。受 Windows 安全机制限制，DRM 内容、独占全屏游戏及 UAC 界面可能无法截取；分享截图前请自行确认敏感信息已妥善遮挡。",
-        thirdPartyNotice:
-          "许可变更说明：早期公开仓库版本曾附带 GPL-3.0 许可证，此前已分发副本仍适用其随附协议；新发行版本遵循上述个人非商业条款。"
+        commercialNote: "如需企业或商业授权，请发送使用场景与规模说明至 legal.meoustudio@meou.com。",
+        warrantyNote: "软件按“现状”提供。受 Windows 安全机制限制，DRM 内容、独占全屏游戏及 UAC 界面可能无法截取；分享截图前请自行确认敏感信息已妥善遮挡。",
+        thirdPartyNotice: "许可变更说明：早期公开仓库版本曾附带 GPL-3.0 许可证，此前已分发副本仍适用其随附协议；新发行版本遵循上述个人非商业条款。"
       }
     },
     exgrid: {
-      tags: ["Windows 11", "电子表格", "办公"],
-      shortDescription:
-        "快速且操作熟悉的 Windows 11 电子表格应用。流畅打开 Excel 文件、轻松计算与制图，并可直接导出 PDF，无需按月付费。",
+      tags: [
+        "Windows 11",
+        "电子表格",
+        "办公"
+      ],
+      platform: "Windows 11",
+      delivery: "Windows 安装包 (.msi)，无需管理员权限",
+      screenCaptions: {
+        sales: "熟悉的表格界面，轻松管理预算、记账与销售数据。",
+        dark: "舒适的深色模式，长时间查看数据与图表更护眼。",
+        pivot: "在同一工作簿内快速生成汇总透视表并直观呈现趋势。"
+      },
+      shortDescription: "快速且操作熟悉的 Windows 11 电子表格应用。流畅打开 Excel 文件、轻松计算与制图，并可直接导出 PDF，无需按月付费。",
       longDescription: [
         "ExGrid 带来熟悉的日常表格体验——无论是个人预算、日常记账，还是学业与工作数据汇总都能顺手完成。直接打开和保存 Excel（.xlsx）与 CSV 文件，或导出清晰的 PDF 文档用于打印。",
         "全部操作都在你的电脑本地运行，即使表格数据量很大也能顺畅滚动和计算，无需注册账号或续费订阅。"
@@ -372,6 +392,42 @@ window.MEOU_LOCALES["zh-CN"] = {
         "直接打开并保存 Excel（.xlsx）和 CSV 文件，支持查看旧版表格并导出清晰 PDF。",
         "内置 500 多种常用计算公式、快速筛选排序、汇总透视表与 17 种图表样式。",
         "支持浅色与深色主题，在本地电脑直接运行，无需登录或订阅。"
+      ],
+      features: [
+        {
+          title: "顺畅兼容 Excel 文件",
+          description: "直接打开和保存 .xlsx、CSV、TSV，兼容读取旧格式并导出清晰 PDF。"
+        },
+        {
+          title: "公式与数据汇总",
+          description: "内置 500 多种常用公式、快速筛选排序及汇总透视表。"
+        },
+        {
+          title: "清晰图表与排版",
+          description: "17 种图表样式、单元格配色边框以及适合打印的页面布局。"
+        },
+        {
+          title: "本地离线更安心",
+          description: "浅色/深色主题自由切换，无需账号登录，也无需按月付费。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "Windows 11（64 位）"
+        },
+        {
+          label: "安装方式",
+          value: "单用户 .msi 安装包，无需管理员权限"
+        },
+        {
+          label: "支持格式",
+          value: "Excel (.xlsx)、CSV、TSV、旧版 .xls / .xlsb / .ods；导出 PDF"
+        },
+        {
+          label: "核心亮点",
+          value: "500+ 公式、透视表、17 种图表、浅/深色主题"
+        }
       ],
       legal: {
         license: "MeoU Studio 部分为个人非商业许可（上游 GridCraft：MIT / Apache-2.0）",
@@ -386,18 +442,25 @@ window.MEOU_LOCALES["zh-CN"] = {
           "ExGrid 在本地处理全部表格文件，无需账号、无授权服务器、无遥测。",
           "诊断日志保存于本地 %APPDATA%\\ExGrid\\logs，可随时手动清理。"
         ],
-        commercialNote:
-          "有关 MeoU Studio 发行版、扩展或 ExGrid 品牌的商业授权，请联系 legal.meoustudio@meou.com。",
-        warrantyNote:
-          "软件按“现状”提供。MSI 使用 MeoU Studio 自签名证书，Windows SmartScreen 在未信任前可能提示警告；请定期备份重要工作簿。",
-        thirdPartyNotice:
-          "ExGrid 基于 ArtCraft Team 及其贡献者开源的 GridCraft（MIT 或 Apache-2.0）。非商业条款仅适用于 MeoU Studio 的发行版、扩展与品牌，不影响原上游代码依 MIT / Apache-2.0 所授予的权利，并完整保留相关声明文件。"
+        commercialNote: "有关 MeoU Studio 发行版、扩展或 ExGrid 品牌的商业授权，请联系 legal.meoustudio@meou.com。",
+        warrantyNote: "软件按“现状”提供。MSI 使用 MeoU Studio 自签名证书，Windows SmartScreen 在未信任前可能提示警告；请定期备份重要工作簿。",
+        thirdPartyNotice: "ExGrid 基于 ArtCraft Team 及其贡献者开源的 GridCraft（MIT 或 Apache-2.0）。非商业条款仅适用于 MeoU Studio 的发行版、扩展与品牌，不影响原上游代码依 MIT / Apache-2.0 所授予的权利，并完整保留相关声明文件。"
       }
     },
     wordgrid: {
-      tags: ["Windows 11", "文字处理", "办公"],
-      shortDescription:
-        "流畅直观的 Windows 11 文档编辑应用。轻松读写 Word 文件，排版美观，支持审阅批注、邮件合并并直接导出 PDF。",
+      tags: [
+        "Windows 11",
+        "文字处理",
+        "办公"
+      ],
+      platform: "Windows 11",
+      delivery: "Windows 安装包 (.msi)，无需管理员权限",
+      screenCaptions: {
+        editor: "熟悉的文档编辑布局，页边距、功能栏与排版选项一目了然。",
+        dark: "专注舒适的深色模式，撰写长文时更轻松。",
+        design: "统一的样式、行距与适合打印的排版工具。"
+      },
+      shortDescription: "流畅直观的 Windows 11 文档编辑应用。轻松读写 Word 文件，排版美观，支持审阅批注、邮件合并并直接导出 PDF。",
       longDescription: [
         "WordGrid 为撰写报告、合同、论文与日常文档提供干净熟悉的编辑环境。页边距、表格、图片、页眉页脚和自动目录都放在最容易找到的位置。",
         "支持读写常见文档格式（.docx、旧版 .doc、.rtf、.txt 等），导出清晰 PDF 方便分享，完全离线运行，无需登录或按月付费。"
@@ -407,6 +470,42 @@ window.MEOU_LOCALES["zh-CN"] = {
         "打开和保存 Word（.docx）文件，兼容读取旧版 .doc 及多种常见文档，并导出高质量 PDF。",
         "齐全的排版工具：样式、表格、图片、自动目录、脚注以及学术引用格式。",
         "支持批注、修订记录、从名单批量生成文档，离线可用且无需账号。"
+      ],
+      features: [
+        {
+          title: "兼容 Word 文档",
+          description: "轻松读写 .docx，兼容旧版 .doc、RTF、ODT 及纯文本，并导出清晰 PDF。"
+        },
+        {
+          title: "长文档排版齐全",
+          description: "支持样式、表格、图片、页眉页脚、自动目录与脚注。"
+        },
+        {
+          title: "审阅与批量合并",
+          description: "批注、修订记录、引用文献以及从名单批量生成个性信函。"
+        },
+        {
+          title: "纯粹离线工作空间",
+          description: "无需注册或订阅，所有文档均在本地电脑安静处理。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "Windows 11（64 位）"
+        },
+        {
+          label: "安装方式",
+          value: "单用户 .msi 安装包，无需管理员权限"
+        },
+        {
+          label: "支持格式",
+          value: "Word (.docx)、旧版 .doc、.odt、.rtf、.html、.md、.tex、.txt；导出 PDF"
+        },
+        {
+          label: "核心亮点",
+          value: "样式、表格、目录、脚注、批注、修订与邮件合并"
+        }
       ],
       legal: {
         license: "MeoU Studio 部分为个人非商业许可（上游 WordCraft：MIT / Apache-2.0）",
@@ -421,18 +520,20 @@ window.MEOU_LOCALES["zh-CN"] = {
           "WordGrid 本地处理文档，无需账号；偏好设置、最近文件、词典、恢复文件及日志保存在 %APPDATA%\\WordGrid。",
           "文档与日志不会自动上传。仅当您主动开启更新检查或下载语言包/字体时，才会向对应服务器发起基础 HTTPS 请求。"
         ],
-        commercialNote:
-          "如需 MeoU Studio 发行版或 WordGrid 品牌商业授权，请联系 legal.meoustudio@meou.com。",
-        warrantyNote:
-          "软件按“现状”提供。MSI 使用自签名证书 CN=MeoU Studio，可能触发 SmartScreen 提示；分享前请留意批注/修订中的作者信息并备份重要文档。",
-        thirdPartyNotice:
-          "WordGrid 源自 ArtCraft Team 及其贡献者开源的 WordCraft（MIT 或 Apache-2.0）。非商业限制仅适用于 MeoU Studio 的发行版与品牌部分，不削弱原上游代码的 MIT / Apache-2.0 权利。"
+        commercialNote: "如需 MeoU Studio 发行版或 WordGrid 品牌商业授权，请联系 legal.meoustudio@meou.com。",
+        warrantyNote: "软件按“现状”提供。MSI 使用自签名证书 CN=MeoU Studio，可能触发 SmartScreen 提示；分享前请留意批注/修订中的作者信息并备份重要文档。",
+        thirdPartyNotice: "WordGrid 源自 ArtCraft Team 及其贡献者开源的 WordCraft（MIT 或 Apache-2.0）。非商业限制仅适用于 MeoU Studio 的发行版与品牌部分，不削弱原上游代码的 MIT / Apache-2.0 权利。"
       }
     },
     "meou-note": {
-      tags: ["浏览器", "记事本", "专注"],
-      shortDescription:
-        "清爽的在线记事本，打开浏览器就能开始写作。无需注册账号，支持多标签页、插图并自动安全保存在本机。",
+      tags: [
+        "浏览器",
+        "记事本",
+        "专注"
+      ],
+      platform: "网页浏览器",
+      delivery: "打开即用，无需安装",
+      shortDescription: "清爽的在线记事本，打开浏览器就能开始写作。无需注册账号，支持多标签页、插图并自动安全保存在本机。",
       longDescription: [
         "MeoU Note 适合随时记录灵感、待办事项或长篇文章，没有广告也没有复杂菜单干扰。界面简洁清晰，还可以一键开启全屏专注写作模式。",
         "每条笔记都会自动保存在浏览器中。需要换设备或长期存档时，可以单独下载文本文件，或一键备份全部笔记。"
@@ -442,6 +543,42 @@ window.MEOU_LOCALES["zh-CN"] = {
         "以多标签页管理多篇笔记，快速搜索内容，并随时开启无干扰专注写作模式。",
         "支持加粗斜体、列表排版，以及直接插入图片并拖动调整大小。",
         "内置 5 种易读字体、浅/深色切换，可下载文本文件并一键备份与恢复。"
+      ],
+      features: [
+        {
+          title: "打开即写",
+          description: "无广告、无注册门槛，在任意浏览器打开链接即可记录灵感。"
+        },
+        {
+          title: "多标签与专注模式",
+          description: "用标签页整理多篇笔记，支持快速搜索及全屏无干扰写作。"
+        },
+        {
+          title: "清爽排版与插图",
+          description: "支持粗体斜体、列表以及直接插入并调整大小的图片。"
+        },
+        {
+          title: "自动保存与轻松备份",
+          description: "自动保存在本机，提供 5 种易读字体、浅/深色切换与一键备份。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "主流电脑与手机浏览器"
+        },
+        {
+          label: "使用方式",
+          value: "在线即用，无需账号"
+        },
+        {
+          label: "外观",
+          value: "浅色/深色主题及 5 种清晰字体"
+        },
+        {
+          label: "导出备份",
+          value: "单篇下载 (.txt / .md) 或一键完整备份"
+        }
       ],
       legal: {
         license: "仅限个人使用 — 非商业许可",
@@ -456,18 +593,20 @@ window.MEOU_LOCALES["zh-CN"] = {
           "MeoU Note 为纯前端静态网页应用，无需登录，亦无服务器笔记数据库。",
           "所有笔记与设置保存在浏览器 localStorage 中；清空缓存或更换设备后需通过您导出的 JSON 备份恢复。"
         ],
-        commercialNote:
-          "如需商业使用或组织私有化部署，请联系 legal.meoustudio@meou.com。",
-        warrantyNote:
-          "托管于 Render 并按“现状”提供。因清理浏览器缓存或浏览器故障导致的数据丢失，MeoU Studio 概不负责，请定期导出 JSON 备份。",
-        thirdPartyNotice:
-          "界面通过 Google Fonts 加载开源字体（JetBrains Mono、Inter、Fira Code、Newsreader），遵循各自字体协议。"
+        commercialNote: "如需商业使用或组织私有化部署，请联系 legal.meoustudio@meou.com。",
+        warrantyNote: "托管于 Render 并按“现状”提供。因清理浏览器缓存或浏览器故障导致的数据丢失，MeoU Studio 概不负责，请定期导出 JSON 备份。",
+        thirdPartyNotice: "界面通过 Google Fonts 加载开源字体（JetBrains Mono、Inter、Fira Code、Newsreader），遵循各自字体协议。"
       }
     },
     "meou-voice": {
-      tags: ["卡拉OK", "家庭娱乐", "Wi-Fi"],
-      shortDescription:
-        "适合电脑或电视大屏的 K 歌与放歌应用，同一 Wi-Fi 下的家人朋友用手机扫码即可点歌、排麦和控制播放。",
+      tags: [
+        "卡拉OK",
+        "家庭娱乐",
+        "Wi-Fi"
+      ],
+      platform: "Windows 11 + 手机",
+      delivery: "Windows 安装包 (.msi)，手机扫码遥控",
+      shortDescription: "适合电脑或电视大屏的 K 歌与放歌应用，同一 Wi-Fi 下的家人朋友用手机扫码即可点歌、排麦和控制播放。",
       longDescription: [
         "MeoU Voice 让家里的电脑或电视立刻变成简洁的 K 歌设备，无需额外购买点歌机或复杂设置。大屏负责播放视频并显示二维码，手机连上同一个 Wi-Fi 扫码就能打开遥控界面。",
         "大家可以一起搜歌、加入待播列表、优先顶置、调整顺序与音量、平滑切歌，还能开启趣味演唱评分。"
@@ -477,6 +616,42 @@ window.MEOU_LOCALES["zh-CN"] = {
         "扫码搭配房间密码即可连接，仅限同一家庭 Wi-Fi 下的手机操作。",
         "在手机上直接搜索 YouTube 歌曲、加入队列并实时调整播放顺序。",
         "切歌柔和自然、背景随封面变色，附下一首提醒与趣味 K 歌评分。"
+      ],
+      features: [
+        {
+          title: "扫码快速配对",
+          description: "电脑或电视打开主画面，同一家庭 Wi-Fi 下的手机扫描二维码与房间码即可加入。"
+        },
+        {
+          title: "共享点歌队列",
+          description: "直接用手机搜索 YouTube 歌曲、加入队列、置顶想唱曲目或调整顺序。"
+        },
+        {
+          title: "客厅级视听体验",
+          description: "柔和淡入淡出切歌、随封面变化的背景光晕以及下一首提示。"
+        },
+        {
+          title: "趣味演唱评分",
+          description: "可按需开启唱完评分，为家庭聚会增添轻松互动气氛。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "Windows 11 主机 + 同 Wi-Fi 手机"
+        },
+        {
+          label: "安装方式",
+          value: "单用户 .msi 安装包，无需管理员权限"
+        },
+        {
+          label: "配对方式",
+          value: "二维码 + 房间 PIN，仅限家庭局域网"
+        },
+        {
+          label: "常用控制",
+          value: "搜歌、共享队列、音量、切歌与趣味评分"
+        }
       ],
       legal: {
         license: "仅限个人使用 — 非商业许可",
@@ -491,18 +666,20 @@ window.MEOU_LOCALES["zh-CN"] = {
           "后端服务直接运行在主机电脑上，默认仅允许私有局域网 IP 并配合随机房间 PIN 连接，无需账号。",
           "歌曲搜索、封面及视频流直连 YouTube，加载内容时适用 YouTube 隐私政策。"
         ],
-        commercialNote:
-          "如用于商业门店、娱乐场所或公开活动，请联系 legal.meoustudio@meou.com 获取授权。",
-        warrantyNote:
-          "按“现状”提供。播放与搜索受 YouTube 服务状态及本地防火墙配置影响；MeoU Studio 不拥有也不对 YouTube 上的第三方音视频内容负责。",
-        thirdPartyNotice:
-          "集成 YouTube IFrame Player API 及 Node.js、React、Socket.IO 等开源库；YouTube 商标归 Google LLC 所有。"
+        commercialNote: "如用于商业门店、娱乐场所或公开活动，请联系 legal.meoustudio@meou.com 获取授权。",
+        warrantyNote: "按“现状”提供。播放与搜索受 YouTube 服务状态及本地防火墙配置影响；MeoU Studio 不拥有也不对 YouTube 上的第三方音视频内容负责。",
+        thirdPartyNotice: "集成 YouTube IFrame Player API 及 Node.js、React、Socket.IO 等开源库；YouTube 商标归 Google LLC 所有。"
       }
     },
     "meou-magic": {
-      tags: ["浏览器插件", "快捷输入", "省时工具"],
-      shortDescription:
-        "实用的浏览器小插件：输入几个简写字母即可自动展开为完整段落，轻松省去每天重复打字回复与填写表单的时间。",
+      tags: [
+        "浏览器插件",
+        "快捷输入",
+        "省时工具"
+      ],
+      platform: "Chromium 浏览器",
+      delivery: "扩展压缩包 (.zip) + 独立网站",
+      shortDescription: "实用的浏览器小插件：输入几个简写字母即可自动展开为完整段落，轻松省去每天重复打字回复与填写表单的时间。",
       longDescription: [
         "如果你经常重复输入地址、银行账号、问候语或常用回复，MeoU Magic 能在一秒内帮你自动填好。只需提前设定一次简写，在绝大多数网页中输入时就会自动展开为完整内容。",
         "你还可以让模板自动填入当天日期或刚复制的内容，也能选填账号登录，在不同电脑间同步所有快捷短语。"
@@ -512,6 +689,42 @@ window.MEOU_LOCALES["zh-CN"] = {
         "在几乎所有网页与输入框中输入短简写，即可自动展开成完整句子或段落。",
         "支持自动插入日期时间或刚复制的文字，让填写表单更快更少出错。",
         "可选邮箱或 Google 登录在多台电脑间同步短语，并统计节省的输入次数。"
+      ],
+      features: [
+        {
+          title: "简写展开为全文",
+          description: "设置一次短触发词，几乎在所有网页输入时都能自动展开为问候语、地址或常用回复。"
+        },
+        {
+          title: "自动填入动态内容",
+          description: "可自动插入当天日期、刚复制的内容或填写项，减少重复打字与出错。"
+        },
+        {
+          title: "可选多设备同步",
+          description: "既可仅保存在单台电脑，也可选用邮箱或 Google 登录在多台电脑间同步。"
+        },
+        {
+          title: "省时统计",
+          description: "记录快捷短语帮你省下的按键次数与时间。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "Chrome、Edge、Brave 及其他 Chromium 浏览器"
+        },
+        {
+          label: "安装内容",
+          value: "可下载扩展包 (.zip) 并附独立网站"
+        },
+        {
+          label: "动态变量",
+          value: "当前日期、剪贴板文字与填空项"
+        },
+        {
+          label: "同步方式",
+          value: "可选邮箱或 Google 登录跨设备同步"
+        }
       ],
       legal: {
         license: "仅限个人使用 — 非商业许可",
@@ -526,12 +739,9 @@ window.MEOU_LOCALES["zh-CN"] = {
           "扩展所需的 Manifest V3 权限包括：storage（本地模板/设置）、clipboardRead（按需读取剪贴板变量）、scripting 与 <all_urls>（检测输入框缩写）、identity（Google 登录）、offscreen 与 alarms（后台任务）。",
           "登录邮箱或 Google 后，模板与账号信息仅通过 Google Firebase 用于同步您的多台设备。"
         ],
-        commercialNote:
-          "如需团队或企业商业授权，请联系 legal.meoustudio@meou.com。",
-        warrantyNote:
-          "按“现状”提供。采用严格 CSP 或特殊编辑器的网站可能限制展开功能；请勿在模板中存放明文密码或敏感财务信息。",
-        thirdPartyNotice:
-          "身份认证与同步基于 Google Firebase 与 Google 登录服务，适用 Google/Firebase 隐私政策。备注：扩展内部界面目前仍保留 'FFQ Team' 字样，后续版本可统一为 MeoU Studio。"
+        commercialNote: "如需团队或企业商业授权，请联系 legal.meoustudio@meou.com。",
+        warrantyNote: "按“现状”提供。采用严格 CSP 或特殊编辑器的网站可能限制展开功能；请勿在模板中存放明文密码或敏感财务信息。",
+        thirdPartyNotice: "身份认证与同步基于 Google Firebase 与 Google 登录服务，适用 Google/Firebase 隐私政策。备注：扩展内部界面目前仍保留 'FFQ Team' 字样，后续版本可统一为 MeoU Studio。"
       }
     }
   }

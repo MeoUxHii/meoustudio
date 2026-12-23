@@ -45,8 +45,11 @@ window.MeoUI18n = (function () {
     if (!route || route === "home") {
       return "/" + slug;
     }
-    if (route === "legal" && param) {
-      return "/" + slug + "/legal/" + encodeURIComponent(param);
+    if ((route === "legal" || route === "uninstall") && param) {
+      return "/" + slug + "/" + route + "/" + encodeURIComponent(param);
+    }
+    if (route === "product" && param) {
+      return "/" + slug + "/products/" + encodeURIComponent(param);
     }
     return "/" + slug + "/" + route;
   }
@@ -196,6 +199,7 @@ window.MeoUI18n = (function () {
     var locLegal = loc.legal || {};
     var fbLegal = fb.legal || {};
     var modalLabels = (dict.modal && dict.modal.linkLabels) || {};
+    var screenCaptions = loc.screenCaptions || fb.screenCaptions || {};
 
     var linkLabel =
       (rawProject.linkLabelKey && modalLabels[rawProject.linkLabelKey]) ||
@@ -208,6 +212,13 @@ window.MeoUI18n = (function () {
       modalLabels.website ||
       "Website";
 
+    var screens = (rawProject.screens || []).map(function (s) {
+      return {
+        src: s.src,
+        caption: screenCaptions[s.key] || ""
+      };
+    });
+
     return {
       id: rawProject.id,
       name: rawProject.name,
@@ -216,13 +227,16 @@ window.MeoUI18n = (function () {
       version: rawProject.version,
       icon: rawProject.icon,
       previewImage: rawProject.previewImage,
-      tags: loc.tags || fb.tags || rawProject.tags,
+      tags: loc.tags || fb.tags || rawProject.tags || [],
       link: rawProject.link,
       linkLabel: linkLabel,
       repoUrl: rawProject.repoUrl,
       websiteUrl: rawProject.websiteUrl,
       websiteLabel: websiteLabel,
       contactEmail: rawProject.contactEmail,
+      screens: screens,
+      platform: loc.platform || fb.platform || "",
+      delivery: loc.delivery || fb.delivery || "",
       shortDescription:
         loc.shortDescription || fb.shortDescription || rawProject.shortDescription || "",
       longDescription:
@@ -230,6 +244,9 @@ window.MeoUI18n = (function () {
       shortLicense:
         loc.shortLicense || fb.shortLicense || rawProject.shortLicense || "",
       highlights: loc.highlights || fb.highlights || rawProject.highlights || [],
+      features: loc.features || fb.features || [],
+      specs: loc.specs || fb.specs || [],
+      uninstallNote: loc.uninstallNote || fb.uninstallNote || "",
       legal: {
         license: locLegal.license || fbLegal.license || rawLegal.license || "",
         usageScope:
@@ -263,26 +280,6 @@ window.MeoUI18n = (function () {
   function getProjects() {
     var list = window.MEOU_PROJECTS || [];
     return list.map(getProject);
-  }
-
-  function getTalent() {
-    var base = window.MEOU_TALENT || {};
-    var dict = getDict();
-    var fallback = getFallbackDict();
-    var t = dict.talent || fallback.talent || {};
-
-    return {
-      name: base.name || "Huy Phan Van",
-      photo: base.photo || "",
-      photoAspect: base.photoAspect || "4 / 5",
-      photoPosition: base.photoPosition || "56% 36%",
-      role: t.role || "",
-      bio: t.bio || [],
-      skillsTitle: t.skillsTitle || "",
-      skills: t.skills || [],
-      timelineTitle: t.timelineTitle || "",
-      timeline: t.timeline || []
-    };
   }
 
   function getStudio() {
@@ -345,7 +342,6 @@ window.MeoUI18n = (function () {
     formatDate: formatDate,
     getProject: getProject,
     getProjects: getProjects,
-    getTalent: getTalent,
     getStudio: getStudio
   };
 })();

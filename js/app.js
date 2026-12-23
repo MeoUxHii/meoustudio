@@ -5,6 +5,7 @@
 
   var header = document.getElementById("site-header");
   var skipLink = document.getElementById("skip-link");
+  var metaRobots = document.getElementById("meta-robots");
   var main = document.getElementById("main-content");
   var footer = document.getElementById("site-footer");
   var brandMark = document.getElementById("brand-mark");
@@ -23,11 +24,21 @@
   var mobileNavSheet = document.getElementById("mobile-nav-sheet");
   var toastEl = document.getElementById("toast");
 
-  var VALID_ROUTES = ["home", "products", "legal", "terms", "about", "talent"];
+  var VALID_ROUTES = [
+    "home",
+    "products",
+    "product",
+    "legal",
+    "terms",
+    "about",
+    "uninstall"
+  ];
 
   var state = {
     route: "home",
     filter: "all",
+    activeProductId: null,
+    activeUninstallId: null,
     selectedLegalId:
       (window.MEOU_PROJECTS && window.MEOU_PROJECTS[0] && window.MEOU_PROJECTS[0].id) ||
       null
@@ -45,13 +56,33 @@
     return i18n.getProjects();
   }
 
-  function getRouteTitle(route) {
+  function getProjectById(id) {
+    if (!id) return null;
+    var norm = String(id).toLowerCase();
+    return (
+      getProjects().find(function (item) {
+        return item.id.toLowerCase() === norm;
+      }) || null
+    );
+  }
+
+  function getRouteTitle(route, param) {
     var nav = i18n.getDict().nav || {};
+    var u = i18n.getDict().uninstall || {};
     if (route === "products") return nav.products || "Products";
+    if (route === "product") {
+      var prod = getProjectById(param);
+      return prod ? prod.name : nav.products || "Products";
+    }
     if (route === "legal") return nav.legalFull || "Project Legal";
     if (route === "terms") return nav.termsFull || "Terms";
     if (route === "about") return nav.aboutFull || "About";
-    if (route === "talent") return nav.talent || "Talent";
+    if (route === "uninstall") {
+      var p = getProjectById(param);
+      return i18n.formatTemplate(u.pageTitle || "Thank you", {
+        name: p ? p.name : getStudio().name
+      });
+    }
     return nav.home || "Home";
   }
 
@@ -143,7 +174,7 @@
     langTrigger.innerHTML =
       icons.globe +
       "<span>" +
-      views.escapeHtml((currentMeta && currentMeta.short) || "VI") +
+      views.escapeHtml((currentMeta && currentMeta.short) || "EN") +
       "</span>" +
       icons.chevronDown;
 
@@ -219,7 +250,6 @@
       else if (r === "legal") el.textContent = nav.legalFull;
       else if (r === "terms") el.textContent = nav.termsFull;
       else if (r === "about") el.textContent = nav.aboutFull;
-      else if (r === "talent") el.textContent = nav.talent;
       el.setAttribute("href", i18n.buildPath(r));
     });
 
@@ -271,8 +301,15 @@
   }
 
   function updateNavActiveState() {
+    var navHighlight =
+      state.route === "product"
+        ? "products"
+        : state.route === "uninstall"
+          ? null
+          : state.route;
+
     document.querySelectorAll(".nav-item").forEach(function (item) {
-      var active = item.getAttribute("data-route") === state.route;
+      var active = Boolean(navHighlight) && item.getAttribute("data-route") === navHighlight;
       item.classList.toggle("active", active);
       if (active) {
         item.setAttribute("aria-current", "page");
@@ -282,7 +319,7 @@
     });
 
     document.querySelectorAll(".mobile-nav-item").forEach(function (item) {
-      var active = item.getAttribute("data-route") === state.route;
+      var active = Boolean(navHighlight) && item.getAttribute("data-route") === navHighlight;
       item.classList.toggle("active", active);
       if (active) {
         item.setAttribute("aria-current", "page");
@@ -296,14 +333,23 @@
 
   function parseLocation() {
     var path = window.location.pathname || "/";
-    var stripped = path.replace(/^\/(?:en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)(?=\/|$)/i, "");
+    var stripped = path.replace(
+      /^\/(?:en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)(?=\/|$)/i,
+      ""
+    );
     var segments = stripped.split("/").filter(Boolean);
 
     if (segments.length > 0) {
-      var route = segments[0];
-      var param = segments[1] ? decodeURIComponent(segments[1]) : null;
-      if (VALID_ROUTES.indexOf(route) !== -1) {
-        return { route: route, param: param, fromHash: false };
+      var first = segments[0].toLowerCase();
+      var second = segments[1] ? decodeURIComponent(segments[1]) : null;
+      if (first === "products" && second) {
+        return { route: "product", param: second, fromHash: false };
+      }
+      if (first === "uninstall") {
+        return { route: "uninstall", param: second, fromHash: false };
+      }
+      if (VALID_ROUTES.indexOf(first) !== -1 && first !== "product") {
+        return { route: first, param: second, fromHash: false };
       }
       return { route: "home", param: null, fromHash: false };
     }
@@ -311,10 +357,16 @@
     var rawHash = window.location.hash.replace(/^#/, "").trim();
     if (rawHash) {
       var parts = rawHash.split("/");
-      var hRoute = parts[0];
-      var hParam = parts[1] ? decodeURIComponent(parts[1]) : null;
-      if (VALID_ROUTES.indexOf(hRoute) !== -1) {
-        return { route: hRoute, param: hParam, fromHash: true };
+      var hFirst = parts[0].toLowerCase();
+      var hSecond = parts[1] ? decodeURIComponent(parts[1]) : null;
+      if (hFirst === "products" && hSecond) {
+        return { route: "product", param: hSecond, fromHash: true };
+      }
+      if (hFirst === "uninstall") {
+        return { route: "uninstall", param: hSecond, fromHash: true };
+      }
+      if (VALID_ROUTES.indexOf(hFirst) !== -1 && hFirst !== "product") {
+        return { route: hFirst, param: hSecond, fromHash: true };
       }
     }
 
@@ -327,9 +379,17 @@
     var target = i18n.buildPath(route, param);
     if (window.location.pathname === target && !window.location.hash) return;
     if (replace) {
-      window.history.replaceState({ route: route, param: param || null }, "", target);
+      window.history.replaceState(
+        { route: route, param: param || null },
+        "",
+        target
+      );
     } else {
-      window.history.pushState({ route: route, param: param || null }, "", target);
+      window.history.pushState(
+        { route: route, param: param || null },
+        "",
+        target
+      );
     }
   }
 
@@ -406,11 +466,25 @@
     var dict = i18n.getDict();
 
     disconnectTermsObserver();
+    if (metaRobots) {
+      metaRobots.setAttribute(
+        "content",
+        state.route === "uninstall" ? "noindex, nofollow" : "index, follow"
+      );
+    }
+
+    var titleParam = null;
 
     if (state.route === "home") {
       main.innerHTML = views.renderHome(studio, projects);
     } else if (state.route === "products") {
       main.innerHTML = views.renderProducts(projects, state.filter);
+    } else if (state.route === "product") {
+      titleParam = state.activeProductId;
+      main.innerHTML = views.renderProductDetail(
+        getProjectById(state.activeProductId),
+        projects
+      );
     } else if (state.route === "legal") {
       main.innerHTML = views.renderLegal(projects, state.selectedLegalId);
     } else if (state.route === "terms") {
@@ -418,8 +492,13 @@
       setupTermsObserver();
     } else if (state.route === "about") {
       main.innerHTML = views.renderAbout(studio, projects);
-    } else if (state.route === "talent") {
-      main.innerHTML = views.renderTalent(i18n.getTalent());
+    } else if (state.route === "uninstall") {
+      titleParam = state.activeUninstallId;
+      main.innerHTML = views.renderUninstall(
+        getProjectById(state.activeUninstallId),
+        studio,
+        state.activeUninstallId
+      );
     }
 
     if (animate !== false) {
@@ -431,7 +510,7 @@
     document.title =
       state.route === "home"
         ? studio.name + " — " + (dict.titleSuffix || "Studio")
-        : getRouteTitle(state.route) + " — " + studio.name;
+        : getRouteTitle(state.route, titleParam) + " — " + studio.name;
 
     updateNavActiveState();
     if (scrollTop) {
@@ -443,7 +522,12 @@
     var validRoute = VALID_ROUTES.indexOf(route) !== -1 ? route : "home";
     var projects = getProjects();
     state.route = validRoute;
-    if (validRoute === "legal" && param) {
+
+    if (validRoute === "product") {
+      state.activeProductId = param || null;
+    } else if (validRoute === "uninstall") {
+      state.activeUninstallId = param || null;
+    } else if (validRoute === "legal" && param) {
       var exists = projects.some(function (item) {
         return item.id === param;
       });
@@ -451,13 +535,15 @@
         state.selectedLegalId = param;
       }
     }
+
     if (!options || options.updateUrl !== false) {
-      pushRouteUrl(
-        validRoute,
-        validRoute === "legal" ? param : null,
-        Boolean(options && options.replace)
-      );
+      var urlParam =
+        validRoute === "legal" || validRoute === "product" || validRoute === "uninstall"
+          ? param
+          : null;
+      pushRouteUrl(validRoute, urlParam, Boolean(options && options.replace));
     }
+
     setMobileMenuOpen(false);
     setLangMenuOpen(false);
     renderCurrentRoute(!options || options.scrollTop !== false, true);
@@ -490,17 +576,6 @@
     setMobileMenuOpen(false);
     syncStaticChrome();
     renderCurrentRoute(false, false);
-
-    var openId = window.MeoUModal.getOpenProjectId();
-    if (openId) {
-      var activeProject = getProjects().find(function (item) {
-        return item.id === openId;
-      });
-      if (activeProject) {
-        window.MeoUModal.refresh(activeProject);
-      }
-    }
-
     requestAnimationFrame(syncNavIndicators);
   }
 
@@ -544,9 +619,7 @@
   }
 
   function handleLegalSelect(projectId) {
-    var project = getProjects().find(function (item) {
-      return item.id === projectId;
-    });
+    var project = getProjectById(projectId);
     if (!project) return;
     state.selectedLegalId = project.id;
 
@@ -561,7 +634,11 @@
       dossierWrap.innerHTML = views.renderLegalDossier(project);
     }
 
-    if (window.history && window.history.replaceState && window.location.protocol !== "file:") {
+    if (
+      window.history &&
+      window.history.replaceState &&
+      window.location.protocol !== "file:"
+    ) {
       window.history.replaceState(
         null,
         "",
@@ -572,9 +649,7 @@
 
   function handleCopyLegal(projectId) {
     var studio = getStudio();
-    var project = getProjects().find(function (item) {
-      return item.id === projectId;
-    });
+    var project = getProjectById(projectId);
     if (!project) return;
 
     var l = i18n.getDict().legal || {};
@@ -592,7 +667,9 @@
       (cl.license || "License") + ": " + (legal.license || ""),
       (cl.scope || "Scope") + ": " + (legal.usageScope || ""),
       (cl.owner || "Owner") + ": " + (legal.copyrightOwner || ""),
-      (cl.supportEmail || "Support") + ": " + (legal.contactEmail || project.contactEmail || ""),
+      (cl.supportEmail || "Support") +
+        ": " +
+        (legal.contactEmail || project.contactEmail || ""),
       (cl.legalEmail || "Legal") + ": " + (studio.legalEmail || ""),
       (cl.terms || "Terms") + ":\n- " + termsText,
       (cl.privacy || "Privacy") + ":\n- " + privacyText
@@ -605,23 +682,18 @@
       lines.push((cl.warranty || "Warranty") + ": " + legal.warrantyNote);
     }
     if (legal.thirdPartyNotice) {
-      lines.push((cl.thirdParty || "Third-party") + ": " + legal.thirdPartyNotice);
+      lines.push(
+        (cl.thirdParty || "Third-party") + ": " + legal.thirdPartyNotice
+      );
     }
-    lines.push((cl.updated || "Updated") + ": " + views.formatDate(legal.lastUpdated));
+    lines.push(
+      (cl.updated || "Updated") + ": " + views.formatDate(legal.lastUpdated)
+    );
 
     copyToClipboard(
       lines.join("\n\n"),
       i18n.formatTemplate(l.copiedToast, { name: project.name })
     );
-  }
-
-  function openProjectById(projectId, triggerEl) {
-    var project = getProjects().find(function (item) {
-      return item.id === projectId;
-    });
-    if (project) {
-      window.MeoUModal.open(project, triggerEl);
-    }
   }
 
   function handleDocumentClick(event) {
@@ -635,9 +707,37 @@
       return;
     }
 
-    var openBtn = event.target.closest("[data-open-project]");
-    if (openBtn) {
-      openProjectById(openBtn.getAttribute("data-open-project"), openBtn);
+    var lightboxBtn = event.target.closest("[data-open-lightbox]");
+    if (lightboxBtn) {
+      window.MeoUModal.open(
+        lightboxBtn.getAttribute("data-open-lightbox"),
+        lightboxBtn.getAttribute("data-lightbox-caption"),
+        lightboxBtn
+      );
+      return;
+    }
+
+    var routeLink = event.target.closest("a[data-route]");
+    if (routeLink) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      event.preventDefault();
+      var route = routeLink.getAttribute("data-route");
+      var projectId = routeLink.getAttribute("data-project-id");
+      if (
+        route === state.route &&
+        ((route !== "product" && !projectId) ||
+          (route === "product" && projectId === state.activeProductId))
+      ) {
+        setMobileMenuOpen(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        navigateTo(route, projectId || null, {
+          updateUrl: true,
+          scrollTop: true
+        });
+      }
       return;
     }
 
@@ -646,7 +746,10 @@
       if (event.target.closest("a, button")) return;
       var sel = window.getSelection && String(window.getSelection()).trim();
       if (sel) return;
-      openProjectById(cardEl.getAttribute("data-open-project-card"), cardEl);
+      navigateTo("product", cardEl.getAttribute("data-open-project-card"), {
+        updateUrl: true,
+        scrollTop: true
+      });
       return;
     }
 
@@ -689,23 +792,6 @@
         document.querySelectorAll(".terms-toc-link").forEach(function (link) {
           link.classList.toggle("active", link === tocBtn);
         });
-      }
-      return;
-    }
-
-    var routeLink = event.target.closest("a[data-route]");
-    if (routeLink) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-        return;
-      }
-      event.preventDefault();
-      var route = routeLink.getAttribute("data-route");
-      var projectId = routeLink.getAttribute("data-project-id");
-      if (route === state.route && !projectId) {
-        setMobileMenuOpen(false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        navigateTo(route, projectId || null, { updateUrl: true, scrollTop: true });
       }
     }
   }
