@@ -57,6 +57,26 @@ window.MEOU_PROJECTS = [
     }
   },
   {
+    id: "slidex",
+    name: "Slidex",
+    status: "completed",
+    featured: false,
+    version: "v0.20.0",
+    icon: "/assets/icons/slidex.webp",
+    contactEmail: "slidex.meoustudio@meou.com",
+    link: "https://pub-31e1e0d923854542ae4699fa843ad89c.r2.dev/MeoU%20Studio/Slidex/Slidex-0.20.0-windows-x64.msi",
+    linkLabelKey: "download",
+    screens: [
+      { src: "/assets/screens/slidex-editor.webp", key: "editor" },
+      { src: "/assets/screens/slidex-dark.webp", key: "dark" },
+      { src: "/assets/screens/slidex-format.webp", key: "format" }
+    ],
+    legal: {
+      contactEmail: "slidex.meoustudio@meou.com",
+      lastUpdated: "2026-12-24"
+    }
+  },
+  {
     id: "meou-note",
     name: "MeoU Note",
     status: "completed",

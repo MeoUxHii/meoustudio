@@ -33,6 +33,6 @@ window.MEOU_STUDIO = {
     }
   ],
   terms: {
-    lastUpdated: "2026-12-22"
+    lastUpdated: "2026-12-24"
   }
 };

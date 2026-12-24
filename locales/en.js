@@ -126,7 +126,7 @@ window.MEOU_LOCALES.en = {
         id: "scope",
         title: "Scope & Acceptance",
         content: [
-          "These Terms & Conditions govern access to the MeoU Studio website and the download, installation, and use of all MeoU Studio products, including CapShot, ExGrid, WordGrid, MeoU Note, MeoU Voice, and MeoU Magic.",
+          "These Terms & Conditions govern access to the MeoU Studio website and the download, installation, and use of all MeoU Studio products, including CapShot, ExGrid, WordGrid, Slidex, MeoU Note, MeoU Voice, and MeoU Magic.",
           "By using any product, you acknowledge that you have read and agree to these general terms along with the individual legal record published under Project Legal. If you do not agree, please discontinue use."
         ]
       },
@@ -152,7 +152,7 @@ window.MEOU_LOCALES.en = {
         title: "Copyright, Trademarks & Third Parties",
         content: [
           "The MeoU Studio name, logos, app icons, interface designs, documentation, and original code belong to MeoU Studio. Downloading or using a product does not transfer any intellectual property or trademark rights.",
-          "Certain products incorporate open-source libraries, upstream community projects (such as GridCraft and WordCraft by the ArtCraft Team under MIT / Apache-2.0), or third-party services (YouTube IFrame API, Firebase). Those components retain their own licenses, copyright notices, and terms of service."
+          "Certain products incorporate open-source libraries, upstream community projects (such as GridCraft, WordCraft, and DeckCraft by the ArtCraft Team under MIT / Apache-2.0), or third-party services (YouTube IFrame API, Firebase). Those components retain their own licenses, copyright notices, and terms of service."
         ]
       },
       {
@@ -213,8 +213,8 @@ window.MEOU_LOCALES.en = {
         label: "The lineup",
         title: "Each app covers one quiet corner of the day",
         paragraphs: [
-          "CapShot keeps screen capture and annotation as instant as a hotkey. ExGrid and WordGrid focus on fast, local-first spreadsheets and documents on Windows 11. MeoU Note provides a calm browser space for unfinished thoughts. MeoU Magic trims repetitive typing. And MeoU Voice steps away from the desk, turning any PC or TV into a shared karaoke room connected over local Wi-Fi.",
-          "Six distinct tools, one shared rule: solve one problem cleanly, run stably, stay approachable, and stay out of your way."
+          "CapShot keeps screen capture and annotation as instant as a hotkey. ExGrid, WordGrid, and Slidex focus on fast, local-first spreadsheets, documents, and presentations on Windows 11. MeoU Note provides a calm browser space for unfinished thoughts. MeoU Magic trims repetitive typing. And MeoU Voice steps away from the desk, turning any PC or TV into a shared karaoke room connected over local Wi-Fi.",
+          "Seven distinct tools, one shared rule: solve one problem cleanly, run stably, stay approachable, and stay out of your way."
         ]
       }
     ],
@@ -523,6 +523,84 @@ window.MEOU_LOCALES.en = {
         commercialNote: "For commercial agreements covering the MeoU Studio distribution or WordGrid branding, contact legal.meoustudio@meou.com.",
         warrantyNote: "Provided \"as is.\" The MSI uses a self-signed CN=MeoU Studio certificate, which may trigger SmartScreen prompts. Keep backups of critical documents and review author metadata in comments/Track Changes before sharing.",
         thirdPartyNotice: "WordGrid is derived from open-source WordCraft by the ArtCraft Team and contributors (MIT or Apache-2.0). Non-commercial restrictions apply to MeoU Studio's distribution, additions, and branding only, leaving upstream MIT / Apache-2.0 rights intact. LICENSE-MIT, LICENSE-APACHE, NOTICE, and ATTRIBUTION.md remain preserved."
+      }
+    },
+    slidex: {
+      tags: [
+        "Windows 11",
+        "Presentations",
+        "Office"
+      ],
+      platform: "Windows 11",
+      delivery: "Windows installer (.msi), no admin required",
+      screenCaptions: {
+        editor: "Clean slide workspace with sections, ribbon controls, speaker notes, and crisp shapes.",
+        dark: "Comfortable Dark mode with native charts and clear slide contrast.",
+        format: "Fine-tune gradients, outlines, shadows, and alignment right beside your canvas."
+      },
+      shortDescription: "A fast, clean presentation app for Windows 11. Build polished slide decks, open PowerPoint files smoothly, and present full screen with no monthly fee.",
+      longDescription: [
+        "Slidex makes it straightforward to build talks, lessons, and project decks with clean themes, ready-made layouts, shapes, tables, charts, pictures, audio, and video. Keep slides organized into sections with speaker notes and comments right where you need them.",
+        "Open and save PowerPoint (.pptx) files, read older .ppt, .pot, and .pps decks, export crisp PDF handouts or images, and run smooth full-screen presentations complete with transitions and presenter view — all directly on your computer."
+      ],
+      shortLicense: "Non-commercial*",
+      highlights: [
+        "Open and save PowerPoint (.pptx) files, import older .ppt / .pot / .pps decks, and export PDF, PNG, JPEG, or animated GIF.",
+        "8 original themes, 11 slide layouts, 150+ editable shapes, tables, charts, pictures, audio, and video.",
+        "Smooth transitions (including Morph), animations, full-screen presenter view with pen, and automatic draft recovery."
+      ],
+      features: [
+        {
+          title: "Works with PowerPoint files",
+          description: "Open and save .pptx decks directly, read older .ppt, .pot, and .pps files, and export PDFs, images, outlines, or animated GIFs."
+        },
+        {
+          title: "Themes, layouts & visuals",
+          description: "Choose from 8 original themes and 11 layouts, then add 150+ shapes, smart connectors, gradients, tables, charts, photos, audio, and video."
+        },
+        {
+          title: "Polished live presenting",
+          description: "Keep talks engaging with transitions including Morph, custom animations, speaker notes, timing rehearsal, presenter view, and an on-screen pen."
+        },
+        {
+          title: "Offline & protected drafts",
+          description: "Works directly on your PC in Light or Dark mode with automatic recovery copies — no sign-in or subscription required."
+        }
+      ],
+      specs: [
+        {
+          label: "Platform",
+          value: "Windows 11 (build 22000 or later, 64-bit)"
+        },
+        {
+          label: "Installer",
+          value: "Per-user .msi installer, no admin rights required"
+        },
+        {
+          label: "File support",
+          value: "PowerPoint (.pptx), legacy .ppt / .pot / .pps; exports PDF, PNG, JPEG & GIF"
+        },
+        {
+          label: "Highlights",
+          value: "8 themes, 150+ shapes, media, Morph transitions, animations & presenter view"
+        }
+      ],
+      legal: {
+        license: "Personal Use Only — Non-Commercial for MeoU Studio parts (upstream DeckCraft: MIT / Apache-2.0)",
+        usageScope: "Personal, educational, and non-commercial research use (MeoU Studio distribution)",
+        copyrightOwner: "MeoU Studio (distribution & branding) · DeckCraft © 2026 ArtCraft Team",
+        terms: [
+          "The packaged MSI installer, branding, Slidex logo, and MeoU Studio additions are licensed solely for personal, educational, or non-commercial use.",
+          "Any commercialization, reselling, paid redistribution, or business deployment of the MeoU Studio Slidex distribution without prior written permission is prohibited.",
+          "Do not remove copyright or attribution notices or misuse the Slidex and MeoU Studio trademarks."
+        ],
+        privacyNote: [
+          "Slidex processes presentations locally on your device without requiring an account or sending telemetry. Preferences, recovery snapshots, and rotating logs are stored under %APPDATA%\\Slidex.",
+          "Presentation contents are never uploaded automatically. Audio, video, and images embedded in your decks stay on your computer."
+        ],
+        commercialNote: "For commercial licensing inquiries covering the MeoU Studio distribution or Slidex branding, email legal.meoustudio@meou.com.",
+        warrantyNote: "Provided \"as is.\" The MSI installer and executables are signed with a self-signed CN=MeoU Studio certificate, so Windows SmartScreen may display a prompt until trusted locally. Always keep backups of important presentations.",
+        thirdPartyNotice: "Slidex is derived from open-source DeckCraft by the ArtCraft Team and contributors (MIT or Apache-2.0). The non-commercial policy applies solely to MeoU Studio's distribution, additions, and branding and does not restrict rights granted under MIT / Apache-2.0 for the original upstream code. LICENSE-MIT, LICENSE-APACHE, NOTICE, and ATTRIBUTION.md are preserved. Note: the Slidex README also references GPL-3.0 / AGPL-3.0 while workspace metadata currently retains MIT OR Apache-2.0."
       }
     },
     "meou-note": {

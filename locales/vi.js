@@ -126,7 +126,7 @@ window.MEOU_LOCALES.vi = {
         id: "scope",
         title: "Phạm vi áp dụng & Chấp thuận",
         content: [
-          "Điều khoản & Điều kiện này điều chỉnh việc truy cập website MeoU Studio cũng như việc tải về, cài đặt và sử dụng tất cả các sản phẩm mang thương hiệu MeoU Studio, bao gồm CapShot, ExGrid, WordGrid, MeoU Note, MeoU Voice và MeoU Magic.",
+          "Điều khoản & Điều kiện này điều chỉnh việc truy cập website MeoU Studio cũng như việc tải về, cài đặt và sử dụng tất cả các sản phẩm mang thương hiệu MeoU Studio, bao gồm CapShot, ExGrid, WordGrid, Slidex, MeoU Note, MeoU Voice và MeoU Magic.",
           "Khi sử dụng bất kỳ sản phẩm nào, bạn xác nhận đã đọc, hiểu và đồng ý tuân thủ quy định chung tại đây cùng với hồ sơ pháp lý riêng được công bố cho từng dự án tại mục Pháp lý. Nếu không đồng ý với bất kỳ điều khoản nào, vui lòng ngừng cài đặt và sử dụng sản phẩm."
         ]
       },
@@ -152,7 +152,7 @@ window.MEOU_LOCALES.vi = {
         title: "Bản quyền, Thương hiệu & Bên thứ ba",
         content: [
           "Tên gọi MeoU Studio, logo, biểu tượng ứng dụng, thiết kế giao diện, nội dung tài liệu và phần mã nguồn do studio tự phát triển thuộc quyền sở hữu của MeoU Studio. Việc được phép tải và sử dụng sản phẩm không đồng nghĩa với việc chuyển nhượng bất kỳ quyền sở hữu trí tuệ hoặc quyền thương hiệu nào.",
-          "Một số sản phẩm có sử dụng thư viện mã nguồn mở hoặc kế thừa thành phần nền tảng từ dự án cộng đồng (ví dụ GridCraft và WordCraft của ArtCraft Team theo giấy phép MIT / Apache-2.0) hay tích hợp dịch vụ bên thứ ba (YouTube IFrame API, Firebase). Các thành phần đó luôn giữ nguyên giấy phép, thông báo bản quyền gốc và điều khoản dịch vụ riêng tương ứng."
+          "Một số sản phẩm có sử dụng thư viện mã nguồn mở hoặc kế thừa thành phần nền tảng từ dự án cộng đồng (ví dụ GridCraft, WordCraft và DeckCraft của ArtCraft Team theo giấy phép MIT / Apache-2.0) hay tích hợp dịch vụ bên thứ ba (YouTube IFrame API, Firebase). Các thành phần đó luôn giữ nguyên giấy phép, thông báo bản quyền gốc và điều khoản dịch vụ riêng tương ứng."
         ]
       },
       {
@@ -213,8 +213,8 @@ window.MEOU_LOCALES.vi = {
         label: "Câu chuyện sản phẩm",
         title: "Mỗi ứng dụng là một góc nhỏ của ngày làm việc",
         paragraphs: [
-          "CapShot giữ cho việc chụp và chú thích màn hình nhẹ như một phím tắt. ExGrid và WordGrid hướng tới trải nghiệm bảng tính và văn bản tốc độ cao, chạy cục bộ trên Windows 11. MeoU Note là khoảng lặng trên trình duyệt dành cho những dòng suy nghĩ chưa kịp đặt tên. MeoU Magic tiết kiệm những thao tác gõ lặp lại mỗi ngày. Còn MeoU Voice bước ra khỏi bàn làm việc, biến màn hình TV hay máy tính thành góc hát karaoke nhỏ nối kết mọi người qua cùng một mạng Wi-Fi.",
-          "Sáu sản phẩm khác nhau về hình hài, nhưng cùng chung một nguyên tắc: giải quyết gọn một vấn đề, chạy ổn định, dễ dùng và không làm phiền người sử dụng."
+          "CapShot giữ cho việc chụp và chú thích màn hình nhẹ như một phím tắt. ExGrid, WordGrid và Slidex hướng tới trải nghiệm bảng tính, văn bản và trình chiếu tốc độ cao, chạy cục bộ trên Windows 11. MeoU Note là khoảng lặng trên trình duyệt dành cho những dòng suy nghĩ chưa kịp đặt tên. MeoU Magic tiết kiệm những thao tác gõ lặp lại mỗi ngày. Còn MeoU Voice bước ra khỏi bàn làm việc, biến màn hình TV hay máy tính thành góc hát karaoke nhỏ nối kết mọi người qua cùng một mạng Wi-Fi.",
+          "Bảy sản phẩm khác nhau về hình hài, nhưng cùng chung một nguyên tắc: giải quyết gọn một vấn đề, chạy ổn định, dễ dùng và không làm phiền người sử dụng."
         ]
       }
     ],
@@ -523,6 +523,84 @@ window.MEOU_LOCALES.vi = {
         commercialNote: "Nếu cần thỏa thuận cấp phép thương mại cho bản phân phối hoặc quyền sử dụng nhãn hiệu WordGrid, vui lòng liên hệ legal.meoustudio@meou.com.",
         warrantyNote: "Phần mềm được cung cấp theo hiện trạng thực tế (as-is). Bộ cài MSI được ký bằng chứng thư tự ký CN=MeoU Studio nên SmartScreen có thể hiển thị thông báo kiểm tra. Luôn giữ bản sao dự phòng đối với các tài liệu quan trọng và kiểm tra thông tin tác giả trong bình luận/Track Changes trước khi chia sẻ tệp.",
         thirdPartyNotice: "WordGrid kế thừa từ mã nguồn mở WordCraft của ArtCraft Team và cộng tác viên (MIT hoặc Apache-2.0). Chính sách phi thương mại áp dụng cho phần bản phân phối, tùy biến và thương hiệu của MeoU Studio, không làm mất đi quyền theo giấy phép MIT / Apache-2.0 của mã nguồn gốc. Các tệp LICENSE-MIT, LICENSE-APACHE, NOTICE và ATTRIBUTION.md được giữ nguyên."
+      }
+    },
+    slidex: {
+      tags: [
+        "Windows 11",
+        "Trình chiếu",
+        "Văn phòng"
+      ],
+      platform: "Windows 11",
+      delivery: "Bộ cài Windows (.msi), không cần quyền Admin",
+      screenCaptions: {
+        editor: "Không gian làm slide gọn gàng với phân mục, thanh công cụ rõ ràng, ghi chú và hình khối sắc nét.",
+        dark: "Chế độ Tối dịu mắt cùng biểu đồ hiển thị trực quan.",
+        format: "Tùy chỉnh màu chuyển sắc, viền, đổ bóng và căn chỉnh ngay cạnh trang chiếu."
+      },
+      shortDescription: "Ứng dụng làm bài thuyết trình nhanh và gọn gàng cho Windows 11. Thiết kế slide đẹp mắt, mở file PowerPoint mượt mà và trình chiếu toàn màn hình không cần đóng phí hằng tháng.",
+      longDescription: [
+        "Slidex giúp bạn tạo bài thuyết trình, bài giảng hay báo cáo dự án dễ dàng với giao diện sáng rõ, chủ đề màu sẵn có, bố cục đa dạng, hình khối, bảng biểu, biểu đồ, hình ảnh, âm thanh và video. Mọi slide được sắp xếp gọn theo từng mục kèm ghi chú người nói và nhận xét.",
+        "Ứng dụng mở và lưu trực tiếp file PowerPoint (.pptx), đọc tốt các file cũ (.ppt, .pot, .pps), xuất file PDF, ảnh hoặc GIF động sắc nét và hỗ trợ chế độ trình chiếu toàn màn hình kèm màn hình riêng cho người thuyết trình."
+      ],
+      shortLicense: "Phi thương mại*",
+      highlights: [
+        "Mở và lưu trực tiếp file PowerPoint (.pptx), đọc file .ppt / .pot / .pps cũ và xuất PDF, PNG, JPEG hoặc GIF động.",
+        "8 chủ đề thiết kế sẵn, 11 bố cục slide, hơn 150 hình khối, bảng, biểu đồ, hình ảnh, âm thanh và video.",
+        "Chuyển slide mượt (có hiệu ứng Morph), hoạt ảnh, chế độ thuyết trình kèm bút vẽ và tự lưu bản khôi phục."
+      ],
+      features: [
+        {
+          title: "Tương thích file PowerPoint",
+          description: "Đọc và lưu trực tiếp .pptx, mở file .ppt, .pot, .pps đời cũ và xuất PDF, ảnh, dàn ý hoặc GIF động sắc nét."
+        },
+        {
+          title: "Chủ đề, bố cục & hình khối",
+          description: "8 bộ chủ đề, 11 bố cục mẫu cùng hơn 150 hình khối, mũi tên nối tự bám, đổ màu chuyển sắc, bảng, biểu đồ và media."
+        },
+        {
+          title: "Trình chiếu chuyên nghiệp",
+          description: "Chuyển cảnh mượt gồm cả Morph, hoạt ảnh theo từng dòng, ghi chú người nói, tập căn giờ, màn hình presenter và bút ghi chú."
+        },
+        {
+          title: "Offline & tự bảo vệ bản nháp",
+          description: "Chạy trực tiếp trên máy với chế độ Sáng/Tối và tự sao lưu khôi phục — không cần tài khoản hay gói thuê bao."
+        }
+      ],
+      specs: [
+        {
+          label: "Nền tảng",
+          value: "Windows 11 (build 22000 trở lên, 64-bit)"
+        },
+        {
+          label: "Bộ cài",
+          value: "File .msi theo người dùng, không cần quyền Admin"
+        },
+        {
+          label: "Định dạng",
+          value: "PowerPoint (.pptx), .ppt / .pot / .pps cũ; xuất PDF, PNG, JPEG & GIF"
+        },
+        {
+          label: "Điểm nổi bật",
+          value: "8 chủ đề, 150+ hình khối, media, chuyển cảnh Morph & presenter view"
+        }
+      ],
+      legal: {
+        license: "Personal Use Only — Non-Commercial cho phần MeoU Studio (mã nguồn gốc DeckCraft: MIT / Apache-2.0)",
+        usageScope: "Cá nhân, học tập và nghiên cứu phi thương mại (bản phân phối MeoU Studio)",
+        copyrightOwner: "MeoU Studio (phần phát triển & thương hiệu) · DeckCraft © 2026 ArtCraft Team",
+        terms: [
+          "Bản đóng gói, bộ cài MSI, logo, thương hiệu Slidex và các phần tùy biến/tài nguyên riêng do MeoU Studio phát triển chỉ được cấp phép sử dụng cho mục đích cá nhân, học tập hoặc phi thương mại.",
+          "Nghiêm cấm thương mại hóa, bán lại, phân phối lại có thu phí hoặc sử dụng bản phân phối Slidex của MeoU Studio cho hoạt động kinh doanh khi chưa có văn bản cấp phép từ MeoU Studio.",
+          "Không được xóa bỏ thông báo bản quyền gốc hoặc mạo danh nhãn hiệu Slidex và MeoU Studio."
+        ],
+        privacyNote: [
+          "Slidex xử lý toàn bộ bài trình chiếu cục bộ trên máy tính cá nhân, không yêu cầu tài khoản và không gửi telemetry. Cấu hình, bản khôi phục và nhật ký chẩn đoán (xoay vòng) lưu tại %APPDATA%\\Slidex.",
+          "Nội dung slide và media nhúng trong tệp không bao giờ được tự động tải lên máy chủ bên ngoài."
+        ],
+        commercialNote: "Mọi nhu cầu cấp phép thương mại đối với bản phân phối hoặc nhãn hiệu Slidex của MeoU Studio vui lòng liên hệ legal.meoustudio@meou.com.",
+        warrantyNote: "Phần mềm được cung cấp theo hiện trạng thực tế (as-is). Bộ cài MSI và tệp thực thi được ký bằng chứng thư tự ký CN=MeoU Studio nên Windows SmartScreen có thể hiện thông báo kiểm tra lần đầu. Vui lòng luôn sao lưu các bài trình chiếu quan trọng.",
+        thirdPartyNotice: "Slidex được xây dựng dựa trên mã nguồn mở DeckCraft của ArtCraft Team và cộng tác viên (phát hành theo giấy phép MIT hoặc Apache-2.0). Chính sách phi thương mại chỉ áp dụng cho bản phân phối, tùy biến và thương hiệu của MeoU Studio, không hạn chế quyền theo MIT / Apache-2.0 của mã nguồn gốc. Các tệp LICENSE-MIT, LICENSE-APACHE, NOTICE và ATTRIBUTION.md được bảo lưu. Lưu ý: README của Slidex có ghi chú GPL-3.0 / AGPL-3.0 trong khi metadata dự án hiện vẫn giữ MIT OR Apache-2.0."
       }
     },
     "meou-note": {

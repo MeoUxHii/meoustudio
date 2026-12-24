@@ -44,14 +44,16 @@
 
 .hero-dock {
   margin-top: clamp(56px, 8vw, 84px);
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
   width: 100%;
-  max-width: 680px;
+  max-width: 780px;
 }
 
 .hero-dock-item {
+  width: 90px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1252,9 +1254,12 @@ html[data-theme="dark"] .pd-screen-btn:hover {
   }
 
   .hero-dock {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 12px;
-    max-width: 340px;
+    gap: 14px 8px;
+    max-width: 360px;
+  }
+
+  .hero-dock-item {
+    width: 78px;
   }
 }
 

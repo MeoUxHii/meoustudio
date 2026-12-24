@@ -126,7 +126,7 @@ window.MEOU_LOCALES.fr = {
         id: "scope",
         title: "Champ d'application et acceptation",
         content: [
-          "Les présentes conditions encadrent l'accès au site MeoU Studio ainsi que le téléchargement, l'installation et l'utilisation de tous ses produits : CapShot, ExGrid, WordGrid, MeoU Note, MeoU Voice et MeoU Magic.",
+          "Les présentes conditions encadrent l'accès au site MeoU Studio ainsi que le téléchargement, l'installation et l'utilisation de tous ses produits : CapShot, ExGrid, WordGrid, Slidex, MeoU Note, MeoU Voice et MeoU Magic.",
           "En utilisant un produit, vous acceptez ces conditions générales ainsi que le dossier juridique propre au projet. En cas de désaccord, veuillez cesser toute utilisation."
         ]
       },
@@ -152,7 +152,7 @@ window.MEOU_LOCALES.fr = {
         title: "Droits d'auteur, marques et tiers",
         content: [
           "Le nom MeoU Studio, les logos, icônes, interfaces, documentations et développements originaux appartiennent à MeoU Studio. L'utilisation n'entraîne aucun transfert de propriété intellectuelle.",
-          "Certains produits intègrent des bibliothèques open source, des projets communautaires (GridCraft et WordCraft par ArtCraft Team sous MIT / Apache-2.0) ou des services tiers (YouTube IFrame API, Firebase), régis par leurs propres conditions."
+          "Certains produits intègrent des bibliothèques open source, des projets communautaires (GridCraft, WordCraft et DeckCraft par ArtCraft Team sous MIT / Apache-2.0) ou des services tiers (YouTube IFrame API, Firebase), régis par leurs propres conditions."
         ]
       },
       {
@@ -213,8 +213,8 @@ window.MEOU_LOCALES.fr = {
         label: "La gamme",
         title: "Chaque outil couvre un moment de la journée",
         paragraphs: [
-          "CapShot rend la capture et l'annotation instantanées. ExGrid et WordGrid privilégient tableurs et documents rapides en local sous Windows 11. MeoU Note offre un espace calme dans le navigateur. MeoU Magic allège la saisie répétitive. Et MeoU Voice transforme un PC ou une TV en salon karaoké piloté au téléphone via le Wi-Fi local.",
-          "Six outils différents, une même règle : régler un problème proprement, rester stable, accessible et discret."
+          "CapShot rend la capture et l'annotation instantanées. ExGrid, WordGrid et Slidex privilégient tableurs, documents et présentations rapides en local sous Windows 11. MeoU Note offre un espace calme dans le navigateur. MeoU Magic allège la saisie répétitive. Et MeoU Voice transforme un PC ou une TV en salon karaoké piloté au téléphone via le Wi-Fi local.",
+          "Sept outils différents, une même règle : régler un problème proprement, rester stable, accessible et discret."
         ]
       }
     ],
@@ -523,6 +523,84 @@ window.MEOU_LOCALES.fr = {
         commercialNote: "Pour toute licence commerciale, contactez legal.meoustudio@meou.com.",
         warrantyNote: "Fourni « en l'état ». Le MSI est signé par un certificat auto-signé CN=MeoU Studio. Vérifiez les métadonnées d'auteur dans les commentaires avant partage.",
         thirdPartyNotice: "WordGrid dérive de WordCraft open source par ArtCraft Team (MIT ou Apache-2.0). Les restrictions non commerciales ne visent que la distribution et la marque MeoU Studio."
+      }
+    },
+    slidex: {
+      tags: [
+        "Windows 11",
+        "Présentations",
+        "Bureautique"
+      ],
+      platform: "Windows 11",
+      delivery: "Installateur Windows (.msi), sans droits admin",
+      screenCaptions: {
+        editor: "Espace de création clair avec sections, ruban familier, notes et formes nettes.",
+        dark: "Mode sombre reposant avec graphiques natifs et contraste soigné.",
+        format: "Ajustez dégradés, contours, ombres et alignements juste à côté de la diapositive."
+      },
+      shortDescription: "Une application de présentation rapide et épurée pour Windows 11. Créez des diaporamas soignés, ouvrez vos fichiers PowerPoint et présentez en plein écran sans abonnement.",
+      longDescription: [
+        "Slidex facilite la création de présentations, cours et dossiers de projet grâce à des thèmes clairs, des mises en page prêtes à l'emploi, des formes, tableaux, graphiques, images, sons et vidéos. Organisez tout en sections avec notes et commentaires.",
+        "Ouvrez et enregistrez vos fichiers PowerPoint (.pptx), importez les anciens .ppt, .pot et .pps, exportez des PDF nets, images ou GIF animés et présentez en plein écran avec mode présentateur."
+      ],
+      shortLicense: "Non commercial*",
+      highlights: [
+        "Ouverture et sauvegarde PowerPoint (.pptx), import .ppt / .pot / .pps et export PDF, PNG, JPEG ou GIF.",
+        "8 thèmes originaux, 11 mises en page, 150+ formes, tableaux, graphiques, images, audio et vidéo.",
+        "Transitions fluides (dont Morph), animations, vue présentateur avec stylet et récupération automatique."
+      ],
+      features: [
+        {
+          title: "Compatible PowerPoint",
+          description: "Ouvrez et enregistrez .pptx, lisez les anciens .ppt / .pot / .pps et exportez PDF, images ou GIF."
+        },
+        {
+          title: "Thèmes, mises en page et formes",
+          description: "8 thèmes, 11 dispositions, 150+ formes, connecteurs, dégradés, tableaux, graphiques et médias."
+        },
+        {
+          title: "Présentation en direct maîtrisée",
+          description: "Transitions dont Morph, animations, notes présentateur, répétition du timing et stylet à l'écran."
+        },
+        {
+          title: "Hors ligne et brouillons protégés",
+          description: "Fonctionne en local en mode clair ou sombre avec récupération automatique, sans compte ni abonnement."
+        }
+      ],
+      specs: [
+        {
+          label: "Plateforme",
+          value: "Windows 11 (build 22000 ou plus, 64 bits)"
+        },
+        {
+          label: "Installation",
+          value: "Installateur .msi par utilisateur, sans droits admin"
+        },
+        {
+          label: "Formats",
+          value: "PowerPoint (.pptx), anciens .ppt / .pot / .pps ; export PDF, PNG, JPEG et GIF"
+        },
+        {
+          label: "Atouts",
+          value: "8 thèmes, 150+ formes, médias, Morph, animations et vue présentateur"
+        }
+      ],
+      legal: {
+        license: "Usage personnel non commercial pour la partie MeoU Studio (DeckCraft d'origine : MIT / Apache-2.0)",
+        usageScope: "Usage personnel, éducatif et non commercial (distribution MeoU Studio)",
+        copyrightOwner: "MeoU Studio (distribution et marque) · DeckCraft © 2026 ArtCraft Team",
+        terms: [
+          "L'installateur MSI, le logo Slidex et les personnalisations MeoU Studio sont réservés à un usage personnel, éducatif ou non commercial.",
+          "Toute commercialisation, revente ou utilisation en entreprise sans autorisation écrite est interdite.",
+          "Ne retirez pas les mentions de droit d'auteur et ne détournez pas les marques Slidex et MeoU Studio."
+        ],
+        privacyNote: [
+          "Slidex traite les présentations localement sans compte ni télémétrie. Réglages, récupérations et journaux résident dans %APPDATA%\\Slidex.",
+          "Le contenu des diapositives et les médias intégrés ne sont jamais envoyés automatiquement."
+        ],
+        commercialNote: "Pour toute licence commerciale concernant Slidex, contactez legal.meoustudio@meou.com.",
+        warrantyNote: "Fourni « en l'état ». Le MSI et les exécutables sont signés par un certificat auto-signé CN=MeoU Studio pouvant déclencher SmartScreen. Sauvegardez toujours vos présentations importantes.",
+        thirdPartyNotice: "Slidex dérive de DeckCraft open source par ArtCraft Team (MIT ou Apache-2.0). Les restrictions non commerciales ne visent que la distribution et la marque MeoU Studio. Note : le README mentionne GPL-3.0 / AGPL-3.0 tandis que les métadonnées conservent MIT OR Apache-2.0."
       }
     },
     "meou-note": {

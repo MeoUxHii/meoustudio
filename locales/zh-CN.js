@@ -126,7 +126,7 @@ window.MEOU_LOCALES["zh-CN"] = {
         id: "scope",
         title: "适用范围与接受",
         content: [
-          "本条款约束您访问 MeoU Studio 网站，以及下载、安装和使用 MeoU Studio 品牌下的全部产品（包括 CapShot、ExGrid、WordGrid、MeoU Note、MeoU Voice 和 MeoU Magic）。",
+          "本条款约束您访问 MeoU Studio 网站，以及下载、安装和使用 MeoU Studio 品牌下的全部产品（包括 CapShot、ExGrid、WordGrid、Slidex、MeoU Note、MeoU Voice 和 MeoU Magic）。",
           "使用任一产品即表示您已阅读并同意遵守本通用条款及对应项目在法律档案中公示的专属条款。如不同意，请停止使用。"
         ]
       },
@@ -152,7 +152,7 @@ window.MEOU_LOCALES["zh-CN"] = {
         title: "版权、商标与第三方组件",
         content: [
           "MeoU Studio 名称、标志、应用图标、界面设计、文档及原创代码均归 MeoU Studio 所有。下载或使用产品并不构成任何知识产权或商标权的转让。",
-          "部分产品包含开源库、社区上游项目（例如 ArtCraft Team 基于 MIT / Apache-2.0 许可的 GridCraft 与 WordCraft）或第三方服务（YouTube IFrame API、Firebase）。上述组件继续遵循各自原有的许可协议与服务条款。"
+          "部分产品包含开源库、社区上游项目（例如 ArtCraft Team 基于 MIT / Apache-2.0 许可的 GridCraft、WordCraft 与 DeckCraft）或第三方服务（YouTube IFrame API、Firebase）。上述组件继续遵循各自原有的许可协议与服务条款。"
         ]
       },
       {
@@ -213,8 +213,8 @@ window.MEOU_LOCALES["zh-CN"] = {
         label: "产品故事",
         title: "每款应用对应一天中的一个角落",
         paragraphs: [
-          "CapShot 让截图与标注像快捷键一样轻盈。ExGrid 与 WordGrid 专注 Windows 11 下的本地高速表格与文档体验。MeoU Note 为尚未成形的想法留出一片安静的浏览器空间。MeoU Magic 减少重复打字。MeoU Voice 则走出书桌，把电脑或电视变成同一 Wi-Fi 下手机即可点歌的 KTV 客厅。",
-          "六款产品形态各异，却遵循同一原则：利落解决一个问题，运行稳定，简单顺手，不打扰使用者。"
+          "CapShot 让截图与标注像快捷键一样轻盈。ExGrid、WordGrid 与 Slidex 专注 Windows 11 下的本地高速表格、文档与演示文稿体验。MeoU Note 为尚未成形的想法留出一片安静的浏览器空间。MeoU Magic 减少重复打字。MeoU Voice 则走出书桌，把电脑或电视变成同一 Wi-Fi 下手机即可点歌的 KTV 客厅。",
+          "七款产品形态各异，却遵循同一原则：利落解决一个问题，运行稳定，简单顺手，不打扰使用者。"
         ]
       }
     ],
@@ -523,6 +523,84 @@ window.MEOU_LOCALES["zh-CN"] = {
         commercialNote: "如需 MeoU Studio 发行版或 WordGrid 品牌商业授权，请联系 legal.meoustudio@meou.com。",
         warrantyNote: "软件按“现状”提供。MSI 使用自签名证书 CN=MeoU Studio，可能触发 SmartScreen 提示；分享前请留意批注/修订中的作者信息并备份重要文档。",
         thirdPartyNotice: "WordGrid 源自 ArtCraft Team 及其贡献者开源的 WordCraft（MIT 或 Apache-2.0）。非商业限制仅适用于 MeoU Studio 的发行版与品牌部分，不削弱原上游代码的 MIT / Apache-2.0 权利。"
+      }
+    },
+    slidex: {
+      tags: [
+        "Windows 11",
+        "演示文稿",
+        "办公"
+      ],
+      platform: "Windows 11",
+      delivery: "Windows 安装包 (.msi)，无需管理员权限",
+      screenCaptions: {
+        editor: "清晰的幻灯片工作区，涵盖章节管理、功能栏、演讲者备注与矢量图形。",
+        dark: "护眼的深色模式，原生图表与内容对比鲜明。",
+        format: "在画布旁直观调节渐变、描边、阴影与对齐方式。"
+      },
+      shortDescription: "轻快简洁的 Windows 11 演示文稿应用。轻松制作精致幻灯片、流畅打开 PowerPoint 文件并全屏放映，无需按月订阅。",
+      longDescription: [
+        "Slidex 让你轻松制作演讲、课程与项目汇报幻灯片，内置主题配色、常见版式、图形、表格、图表、图片与音视频支持，并用章节和演讲者备注保持井井有条。",
+        "直接打开和保存 PowerPoint（.pptx）文件，兼容读取旧版 .ppt / .pot / .pps，支持导出清晰 PDF、图片或动图，并带来流畅的全屏放映与演讲者视图。"
+      ],
+      shortLicense: "非商业*",
+      highlights: [
+        "直接读写 PowerPoint（.pptx），兼容导入旧版 .ppt / .pot / .pps，并可导出 PDF、PNG、JPEG 与动图 GIF。",
+        "8 套原创主题、11 种幻灯片版式、150+ 常用图形、表格、图表、图片及音视频。",
+        "支持平滑切换（含 Morph）、动画效果、带画笔的演讲者视图以及自动草稿恢复。"
+      ],
+      features: [
+        {
+          title: "兼容 PowerPoint 文件",
+          description: "直接打开和保存 .pptx，兼容旧版 .ppt / .pot / .pps，支持导出 PDF、图片与 GIF。"
+        },
+        {
+          title: "主题、版式与图形",
+          description: "内置 8 套主题与 11 种版式，提供 150+ 图形、吸附连接线、渐变填充、表格图表及媒体。"
+        },
+        {
+          title: "流畅的现场放映",
+          description: "支持含 Morph 在内的切换效果、逐段动画、演讲者备注、排练计时、双屏演讲视图与画笔。"
+        },
+        {
+          title: "离线安心与自动恢复",
+          description: "在本地电脑流畅运行，支持浅色/深色主题与自动草稿保护，无需登录或订阅。"
+        }
+      ],
+      specs: [
+        {
+          label: "平台",
+          value: "Windows 11（build 22000 及以上，64 位）"
+        },
+        {
+          label: "安装方式",
+          value: "单用户 .msi 安装包，无需管理员权限"
+        },
+        {
+          label: "支持格式",
+          value: "PowerPoint (.pptx)、旧版 .ppt / .pot / .pps；导出 PDF、PNG、JPEG 与 GIF"
+        },
+        {
+          label: "核心亮点",
+          value: "8 套主题、150+ 图形、音视频、Morph 切换与演讲者视图"
+        }
+      ],
+      legal: {
+        license: "MeoU Studio 部分为个人非商业许可（上游 DeckCraft：MIT / Apache-2.0）",
+        usageScope: "个人、学习与非商业研究（MeoU Studio 发行版）",
+        copyrightOwner: "MeoU Studio（发行与品牌） · DeckCraft © 2026 ArtCraft Team",
+        terms: [
+          "Slidex 安装包、品牌图标及 MeoU Studio 自定义内容仅限个人、学习或非商业使用。",
+          "未经 MeoU Studio 书面授权，严禁商业化、转售、收费再分发或企业商用部署。",
+          "不得删除版权与归属声明，或滥用 Slidex 与 MeoU Studio 商标。"
+        ],
+        privacyNote: [
+          "Slidex 在本地处理全部演示文稿，无需账号且不发送遥测数据。设置、恢复副本和日志保存在 %APPDATA%\\Slidex。",
+          "幻灯片内容与嵌入媒体不会自动上传至任何外部服务器。"
+        ],
+        commercialNote: "如需 MeoU Studio 发行版或 Slidex 品牌商业授权，请联系 legal.meoustudio@meou.com。",
+        warrantyNote: "软件按“现状”提供。MSI 与可执行文件使用自签名证书 CN=MeoU Studio，Windows SmartScreen 首次可能提示警告；请定期备份重要演示文稿。",
+        thirdPartyNotice: "Slidex 基于 ArtCraft Team 及其贡献者开源的 DeckCraft（MIT 或 Apache-2.0）。非商业限制仅适用于 MeoU Studio 的发行版与品牌部分，不削弱上游代码的 MIT / Apache-2.0 权利，并保留相关声明文件。注：Slidex README 提及 GPL-3.0 / AGPL-3.0，而工程元数据当前仍保留 MIT OR Apache-2.0。"
       }
     },
     "meou-note": {
