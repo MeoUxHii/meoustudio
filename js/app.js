@@ -41,8 +41,11 @@
     "legal",
     "terms",
     "about",
-    "uninstall"
+    "uninstall",
+    "notFound"
   ];
+
+  var activeThemeTransition = null;
 
   var state = {
     route: "home",
@@ -92,6 +95,10 @@
       return i18n.formatTemplate(u.pageTitle || "Thank you", {
         name: p ? p.name : getStudio().name
       });
+    }
+    if (route === "notFound") {
+      var nf = i18n.getDict().notFound || {};
+      return nf.pageTitle || "404 — Page not found";
     }
     return nav.home || "Home";
   }
@@ -158,11 +165,63 @@
 
   function toggleTheme() {
     var next = getTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("meou-theme", next);
-    } catch (err) {}
-    syncThemeButton();
+    var reducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", next);
+      syncThemeButton();
+    }
+
+    function persistTheme() {
+      try {
+        localStorage.setItem("meou-theme", next);
+      } catch (err) {}
+    }
+
+    if (typeof document.startViewTransition !== "function" || reducedMotion) {
+      applyTheme();
+      persistTheme();
+      return;
+    }
+
+    if (activeThemeTransition) {
+      try {
+        activeThemeTransition.skipTransition();
+      } catch (err) {}
+    }
+
+    var rect = themeToggle.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+    var feather = 280;
+    var endRadius =
+      Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      ) + feather;
+
+    var rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--ripple-x", x + "px");
+    rootStyle.setProperty("--ripple-y", y + "px");
+    rootStyle.setProperty("--ripple-end", Math.ceil(endRadius) + "px");
+
+    var transition = document.startViewTransition(function () {
+      document.documentElement.classList.add("theme-switching");
+      applyTheme();
+    });
+    activeThemeTransition = transition;
+
+    transition.finished
+      .then(function () {}, function () {})
+      .then(function () {
+        if (activeThemeTransition === transition) {
+          activeThemeTransition = null;
+          document.documentElement.classList.remove("theme-switching");
+        }
+        persistTheme();
+      });
   }
 
   function setLangMenuOpen(open) {
@@ -314,7 +373,7 @@
     var navHighlight =
       state.route === "product"
         ? "products"
-        : state.route === "uninstall"
+        : state.route === "uninstall" || state.route === "notFound"
           ? null
           : state.route;
 
@@ -341,6 +400,43 @@
     requestAnimationFrame(syncNavIndicators);
   }
 
+  function resolveSegments(segments, fromHash) {
+    if (segments.length === 0) {
+      return { route: "home", param: null, fromHash: fromHash };
+    }
+    if (segments.length > 2) {
+      return { route: "notFound", param: null, fromHash: fromHash };
+    }
+    var first = segments[0].toLowerCase();
+    var second = segments[1] ? decodeURIComponent(segments[1]) : null;
+    if (segments.length === 1) {
+      if (
+        first === "home" ||
+        first === "products" ||
+        first === "legal" ||
+        first === "terms" ||
+        first === "about"
+      ) {
+        return { route: first, param: null, fromHash: fromHash };
+      }
+      return { route: "notFound", param: null, fromHash: fromHash };
+    }
+    if (first === "products") {
+      return getProjectById(second)
+        ? { route: "product", param: second, fromHash: fromHash }
+        : { route: "notFound", param: null, fromHash: fromHash };
+    }
+    if (first === "legal") {
+      return getProjectById(second)
+        ? { route: "legal", param: second, fromHash: fromHash }
+        : { route: "notFound", param: null, fromHash: fromHash };
+    }
+    if (first === "uninstall") {
+      return { route: "uninstall", param: second, fromHash: fromHash };
+    }
+    return { route: "notFound", param: null, fromHash: fromHash };
+  }
+
   function parseLocation() {
     var path = window.location.pathname || "/";
     var stripped = path.replace(
@@ -350,34 +446,12 @@
     var segments = stripped.split("/").filter(Boolean);
 
     if (segments.length > 0) {
-      var first = segments[0].toLowerCase();
-      var second = segments[1] ? decodeURIComponent(segments[1]) : null;
-      if (first === "products" && second) {
-        return { route: "product", param: second, fromHash: false };
-      }
-      if (first === "uninstall") {
-        return { route: "uninstall", param: second, fromHash: false };
-      }
-      if (VALID_ROUTES.indexOf(first) !== -1 && first !== "product") {
-        return { route: first, param: second, fromHash: false };
-      }
-      return { route: "home", param: null, fromHash: false };
+      return resolveSegments(segments, false);
     }
 
     var rawHash = window.location.hash.replace(/^#/, "").trim();
     if (rawHash) {
-      var parts = rawHash.split("/");
-      var hFirst = parts[0].toLowerCase();
-      var hSecond = parts[1] ? decodeURIComponent(parts[1]) : null;
-      if (hFirst === "products" && hSecond) {
-        return { route: "product", param: hSecond, fromHash: true };
-      }
-      if (hFirst === "uninstall") {
-        return { route: "uninstall", param: hSecond, fromHash: true };
-      }
-      if (VALID_ROUTES.indexOf(hFirst) !== -1 && hFirst !== "product") {
-        return { route: hFirst, param: hSecond, fromHash: true };
-      }
+      return resolveSegments(rawHash.split("/").filter(Boolean), true);
     }
 
     return { route: "home", param: null, fromHash: false };
@@ -537,7 +611,7 @@
       node.parentNode.removeChild(node);
     });
 
-    if (seoRoute !== "uninstall") {
+    if (seoRoute !== "uninstall" && seoRoute !== "notFound") {
       var locales = i18n.getAvailableLocales();
       var hreflangMap = {
         en: "en-US",
@@ -573,7 +647,9 @@
     if (metaRobots) {
       metaRobots.setAttribute(
         "content",
-        state.route === "uninstall" ? "noindex, nofollow" : "index, follow"
+        state.route === "uninstall" || state.route === "notFound"
+          ? "noindex, nofollow"
+          : "index, follow"
       );
     }
 
@@ -603,6 +679,8 @@
         studio,
         state.activeUninstallId
       );
+    } else if (state.route === "notFound") {
+      main.innerHTML = views.renderNotFound();
     }
 
     if (animate !== false) {
@@ -661,6 +739,13 @@
 
   function navigateFromLocation(scrollTop) {
     var parsed = parseLocation();
+    if (parsed.route === "notFound") {
+      navigateTo("notFound", null, {
+        updateUrl: false,
+        scrollTop: scrollTop
+      });
+      return;
+    }
     if (parsed.fromHash && window.location.protocol !== "file:") {
       pushRouteUrl(parsed.route, parsed.param, true);
     }

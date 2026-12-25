@@ -295,6 +295,13 @@ window.MEOU_LOCALES.ru = {
     homeLink: "На главную MeoU Studio",
     reinstallLink: "Установить снова"
   },
+  notFound: {
+    pageTitle: "404 — Страница не найдена",
+    heading: "Страница не найдена.",
+    message: "Запрошенный адрес не существует или был перемещён.",
+    homeBtn: "На главную",
+    productsLink: "Смотреть продукты"
+  },
   projects: {
     capshot: {
       tags: [

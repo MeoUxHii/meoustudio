@@ -54,11 +54,50 @@ window.MeoUI18n = (function () {
     return "/" + slug + "/" + route;
   }
 
+  function hasProjectId(id) {
+    if (!id) return false;
+    var norm = String(id).toLowerCase();
+    return (window.MEOU_PROJECTS || []).some(function (p) {
+      return p && String(p.id).toLowerCase() === norm;
+    });
+  }
+
+  function isValidAppPath(rest) {
+    var segs = String(rest || "").split("/").filter(Boolean);
+    if (segs.length === 0) return true;
+    if (segs.length > 2) return false;
+    var first = segs[0].toLowerCase();
+    var second = null;
+    try {
+      second = segs[1] ? decodeURIComponent(segs[1]) : null;
+    } catch (err) {
+      return false;
+    }
+    if (segs.length === 1) {
+      return (
+        first === "home" ||
+        first === "products" ||
+        first === "legal" ||
+        first === "terms" ||
+        first === "about"
+      );
+    }
+    if (first === "products" || first === "legal") {
+      return hasProjectId(second);
+    }
+    if (first === "uninstall") {
+      return Boolean(second);
+    }
+    return false;
+  }
+
   function syncUrlWithLocale(code, replace) {
     if (window.location.protocol === "file:") return;
     if (!window.history || !window.history.replaceState) return;
     var path = window.location.pathname || "/";
+    var hasLocaleSlug = Boolean(getSlugFromPath());
     var rest = path.replace(/^\/(?:en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)(?=\/|$)/i, "");
+    if (!hasLocaleSlug && !isValidAppPath(rest)) return;
     if (rest === "/") rest = "";
     var targetPath = "/" + getSlug(code) + rest;
     var targetUrl = targetPath + (window.location.search || "") + (window.location.hash || "");

@@ -295,6 +295,13 @@ window.MEOU_LOCALES.th = {
     homeLink: "กลับสู่ MeoU Studio",
     reinstallLink: "ติดตั้งใหม่ได้ทุกเมื่อ"
   },
+  notFound: {
+    pageTitle: "404 — ไม่พบหน้านี้",
+    heading: "ไม่พบหน้าที่คุณต้องการ",
+    message: "ลิงก์ที่คุณเปิดไม่มีอยู่จริงหรืออาจถูกย้ายแล้ว",
+    homeBtn: "กลับหน้าแรก",
+    productsLink: "ดูผลิตภัณฑ์"
+  },
   projects: {
     capshot: {
       tags: [

@@ -846,6 +846,43 @@ window.MeoUViews = (function () {
     );
   }
 
+  function renderNotFound() {
+    var nf = getI18n().getDict().notFound || {};
+    return (
+      '<section class="not-found-band">' +
+      '<div class="container">' +
+      '<div class="not-found-inner">' +
+      '<div class="not-found-code tabular" aria-hidden="true">404</div>' +
+      '<h1 class="not-found-title">' +
+      escapeHtml(nf.heading || "Page not found.") +
+      "</h1>" +
+      '<p class="not-found-desc">' +
+      escapeHtml(
+        nf.message ||
+          "The page you're looking for doesn't exist or may have moved."
+      ) +
+      "</p>" +
+      '<div class="not-found-actions">' +
+      '<a href="' +
+      escapeHtml(routeHref("home")) +
+      '" class="btn-primary" data-route="home">' +
+      escapeHtml(nf.homeBtn || "Back to home") +
+      "</a>" +
+      '<a href="' +
+      escapeHtml(routeHref("products")) +
+      '" class="text-link" data-route="products">' +
+      '<span class="text-link-label">' +
+      escapeHtml(nf.productsLink || "Explore products") +
+      "</span>" +
+      '<span class="text-link-arrow" aria-hidden="true">›</span>' +
+      "</a>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
   function renderLegalDossier(project) {
     var i18n = getI18n();
     var l = i18n.getDict().legal || {};
@@ -1475,6 +1512,7 @@ window.MeoUViews = (function () {
     renderProductsGrid: renderProductsGrid,
     renderProductDetail: renderProductDetail,
     renderUninstall: renderUninstall,
+    renderNotFound: renderNotFound,
     renderLegal: renderLegal,
     renderLegalDossier: renderLegalDossier,
     renderTerms: renderTerms,

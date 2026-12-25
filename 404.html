@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page not found — MeoU Studio</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("meou-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+    <link rel="stylesheet" href="/styles/views.css" />
+  </head>
+  <body>
+    <main class="site-main">
+      <section class="not-found-band">
+        <div class="container">
+          <div class="not-found-inner">
+            <div class="not-found-code tabular" aria-hidden="true">404</div>
+            <h1 class="not-found-title">Page not found.</h1>
+            <p class="not-found-desc">
+              The page you're looking for doesn't exist or may have moved.
+            </p>
+            <div class="not-found-actions">
+              <a href="/en-us" class="btn-primary">Back to home</a>
+              <a href="/en-us/products" class="text-link">
+                <span class="text-link-label">Explore products</span>
+                <span class="text-link-arrow" aria-hidden="true">›</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

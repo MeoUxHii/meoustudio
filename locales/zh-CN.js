@@ -295,6 +295,13 @@ window.MEOU_LOCALES["zh-CN"] = {
     homeLink: "返回 MeoU Studio",
     reinstallLink: "随时重新安装"
   },
+  notFound: {
+    pageTitle: "404 — 页面未找到",
+    heading: "未找到该页面。",
+    message: "你访问的地址不存在，或已被移动。",
+    homeBtn: "返回首页",
+    productsLink: "浏览产品"
+  },
   projects: {
     capshot: {
       tags: [

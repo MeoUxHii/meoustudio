@@ -1,3 +1,9 @@
+@property --ripple-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 *,
 *::before,
 *::after {
@@ -61,8 +67,49 @@ body {
   font-weight: var(--weight-regular);
   line-height: var(--leading-body);
   letter-spacing: var(--tracking-body);
-  transition: background-color var(--duration-normal) var(--ease-smooth),
-    color var(--duration-normal) var(--ease-smooth);
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  --ripple-feather: 280px;
+  -webkit-mask-image: radial-gradient(
+    circle at var(--ripple-x, 50%) var(--ripple-y, 26px),
+    #000 max(0px, calc(var(--ripple-r) - var(--ripple-feather))),
+    rgba(0, 0, 0, 0.55) max(0px, calc(var(--ripple-r) - var(--ripple-feather) * 0.48)),
+    transparent var(--ripple-r)
+  );
+  mask-image: radial-gradient(
+    circle at var(--ripple-x, 50%) var(--ripple-y, 26px),
+    #000 max(0px, calc(var(--ripple-r) - var(--ripple-feather))),
+    rgba(0, 0, 0, 0.55) max(0px, calc(var(--ripple-r) - var(--ripple-feather) * 0.48)),
+    transparent var(--ripple-r)
+  );
+  animation: themeWaterRipple 680ms cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes themeWaterRipple {
+  0% {
+    --ripple-r: 0px;
+  }
+  100% {
+    --ripple-r: var(--ripple-end, 2400px);
+  }
 }
 
 body.modal-open {
@@ -197,5 +244,10 @@ code {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

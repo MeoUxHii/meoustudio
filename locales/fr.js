@@ -295,6 +295,13 @@ window.MEOU_LOCALES.fr = {
     homeLink: "Retour à MeoU Studio",
     reinstallLink: "Réinstaller quand vous voulez"
   },
+  notFound: {
+    pageTitle: "404 — Page introuvable",
+    heading: "Page introuvable.",
+    message: "L'adresse demandée n'existe pas ou a été déplacée.",
+    homeBtn: "Retour à l'accueil",
+    productsLink: "Découvrir les produits"
+  },
   projects: {
     capshot: {
       tags: [

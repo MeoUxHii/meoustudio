@@ -1168,6 +1168,61 @@ html[data-theme="dark"] .pd-screen-btn:hover {
   gap: 16px 24px;
 }
 
+.not-found-band {
+  min-height: calc(100vh - 220px);
+  display: flex;
+  align-items: center;
+  padding: clamp(72px, 12vw, 120px) 0;
+  background-color: var(--bg-canvas);
+}
+
+.not-found-inner {
+  max-width: 560px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found-code {
+  font-family: var(--font-display);
+  font-size: clamp(72px, 14vw, 124px);
+  font-weight: var(--weight-semibold);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--text-max);
+  margin-bottom: 18px;
+}
+
+.not-found-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 34px);
+  font-weight: var(--weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  color: var(--text-max);
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+
+.not-found-desc {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  color: var(--text-secondary);
+  max-width: 46ch;
+}
+
+.not-found-actions {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+}
+
 @media (max-width: 960px) {
   .pd-overview {
     grid-template-columns: 1fr;

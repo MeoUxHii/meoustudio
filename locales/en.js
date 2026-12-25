@@ -295,6 +295,13 @@ window.MEOU_LOCALES.en = {
     homeLink: "Back to MeoU Studio",
     reinstallLink: "Reinstall anytime"
   },
+  notFound: {
+    pageTitle: "404 — Page not found",
+    heading: "Page not found.",
+    message: "The page you're looking for doesn't exist or may have moved.",
+    homeBtn: "Back to home",
+    productsLink: "Explore products"
+  },
   projects: {
     capshot: {
       tags: [

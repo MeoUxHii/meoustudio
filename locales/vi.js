@@ -295,6 +295,13 @@ window.MEOU_LOCALES.vi = {
     homeLink: "Về trang chủ MeoU Studio",
     reinstallLink: "Cài lại bất cứ lúc nào"
   },
+  notFound: {
+    pageTitle: "404 — Không tìm thấy trang",
+    heading: "Không tìm thấy trang.",
+    message: "Địa chỉ bạn vừa truy cập không tồn tại hoặc đã được di chuyển.",
+    homeBtn: "Về trang chủ",
+    productsLink: "Xem sản phẩm"
+  },
   projects: {
     capshot: {
       tags: [
