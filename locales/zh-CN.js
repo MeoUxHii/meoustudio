@@ -335,7 +335,7 @@ window.MEOU_LOCALES["zh-CN"] = {
   "footer": {
     "tagline": "MeoU Studio 是一家自 2025 年起专注于打造实用应用与工具的独立软件工作室。",
     "contactTitle": "联系",
-    "copyright": "© {range} {name}。按各产品许可证保留相关权利。",
+    "copyright": "© {range} {name}。保留所有权利。",
     "termsLink": "服务条款与条件",
     "productsTitle": "产品",
     "resourcesTitle": "资源与法律",
@@ -941,7 +941,7 @@ window.MEOU_LOCALES["zh-CN"] = {
         "title": "企业与组织授权",
         "price": "按需报价",
         "priceNote": "依据部署规模签署书面授权协议",
-        "description": "适用于公司办公、团队协作、商业场所（如 MeoU Voice）或内部分发。",
+        "description": "适用于公司办公、团队协作、商业场所或组织内部分发部署。",
         "features": [
           "正式书面商业使用与部署授权",
           "支持按席位、门店或全组织灵活授权",

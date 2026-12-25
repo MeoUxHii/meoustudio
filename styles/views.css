@@ -1247,20 +1247,20 @@ html[data-theme="dark"] .pd-screen-btn:hover {
 
 .license-plan-title {
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.2vw, 26px);
+  font-size: clamp(26px, 2.8vw, 32px);
   font-weight: var(--weight-semibold);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
   color: var(--text-max);
 }
 
 .license-plan-price {
   font-family: var(--font-display);
-  font-size: clamp(28px, 3vw, 34px);
+  font-size: clamp(17px, 1.6vw, 19px);
   font-weight: var(--weight-semibold);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--text-max);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--accent-link);
 }
 
 .license-plan-price-note {

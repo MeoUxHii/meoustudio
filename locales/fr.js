@@ -335,7 +335,7 @@ window.MEOU_LOCALES.fr = {
   "footer": {
     "tagline": "MeoU Studio est un studio logiciel indépendant créant des applications et outils pratiques depuis 2025.",
     "contactTitle": "Contact",
-    "copyright": "© {range} {name}. Tous droits réservés selon la licence de chaque produit.",
+    "copyright": "© {range} {name}. Tous droits réservés.",
     "termsLink": "Conditions générales",
     "productsTitle": "Produits",
     "resourcesTitle": "Ressources & légal",
@@ -941,7 +941,7 @@ window.MEOU_LOCALES.fr = {
         "title": "Entreprises & Organisations",
         "price": "Sur devis",
         "priceNote": "Licence écrite adaptée à la taille de l'équipe",
-        "description": "Pour sociétés, agences, établissements (ex. MeoU Voice) ou déploiements internes.",
+        "description": "Pour les entreprises, équipes, établissements commerciaux ou déploiements internes.",
         "features": [
           "Autorisation écrite d'usage et déploiement commercial",
           "Couverture souple par poste, site ou organisation",

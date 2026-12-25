@@ -335,7 +335,7 @@ window.MEOU_LOCALES.vi = {
   "footer": {
     "tagline": "MeoU Studio là studio phần mềm độc lập, tập trung xây dựng các ứng dụng và công cụ thực tế từ năm 2025.",
     "contactTitle": "Liên hệ",
-    "copyright": "© {range} {name}. Bảo lưu mọi quyền theo giấy phép từng sản phẩm.",
+    "copyright": "© {range} {name}. Bảo lưu mọi quyền.",
     "termsLink": "Điều khoản & Điều kiện",
     "productsTitle": "Sản phẩm",
     "resourcesTitle": "Tài nguyên & Pháp lý",
@@ -941,7 +941,7 @@ window.MEOU_LOCALES.vi = {
         "title": "Doanh nghiệp & Tổ chức",
         "price": "Báo giá theo nhu cầu",
         "priceNote": "Thỏa thuận cấp phép bằng văn bản theo quy mô triển khai",
-        "description": "Phù hợp cho doanh nghiệp, đội nhóm, địa điểm kinh doanh (như MeoU Voice) hoặc triển khai nội bộ.",
+        "description": "Phù hợp cho doanh nghiệp, đội nhóm, địa điểm kinh doanh hoặc triển khai nội bộ trong tổ chức.",
         "features": [
           "Văn bản cấp phép sử dụng và triển khai thương mại",
           "Linh hoạt theo số lượng thiết bị, chi nhánh hoặc toàn tổ chức",

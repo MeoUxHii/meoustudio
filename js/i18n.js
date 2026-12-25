@@ -432,7 +432,7 @@ window.MeoUI18n = (function () {
       siteUrl: base.siteUrl || "",
       logo: base.logo,
       foundedYear: base.foundedYear || 2025,
-      copyrightRange: base.copyrightRange || "2025–2026",
+      copyrightRange: base.copyrightRange || "2025",
       generalEmail: base.generalEmail || "",
       legalEmail: base.legalEmail || "",
       tagline: (dict.footer && dict.footer.tagline) || base.tagline || "",

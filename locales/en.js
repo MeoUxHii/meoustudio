@@ -335,7 +335,7 @@ window.MEOU_LOCALES.en = {
   "footer": {
     "tagline": "MeoU Studio is an independent software studio building practical apps and tools since 2025.",
     "contactTitle": "Contact",
-    "copyright": "© {range} {name}. All rights reserved under each product's license.",
+    "copyright": "© {range} {name}. All rights reserved.",
     "termsLink": "Terms & Conditions",
     "productsTitle": "Products",
     "resourcesTitle": "Resources & legal",
@@ -941,7 +941,7 @@ window.MEOU_LOCALES.en = {
         "title": "Business & Organization",
         "price": "Custom quote",
         "priceNote": "Written license tailored to team size & scope",
-        "description": "Designed for companies, teams, agencies, commercial venues (e.g. MeoU Voice), or internal distribution.",
+        "description": "Designed for companies, teams, commercial venues, or internal organizational deployment.",
         "features": [
           "Written commercial usage & deployment rights",
           "Flexible seat, site, or organization-wide coverage",

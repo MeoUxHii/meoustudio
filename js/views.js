@@ -204,9 +204,11 @@ window.MeoUViews = (function () {
     }
 
     var gridClass =
-      featured.length === 2 || featured.length === 4
-        ? "project-grid project-grid-two"
-        : "project-grid";
+      featured.length === 4
+        ? "project-grid project-grid-four"
+        : featured.length === 2
+          ? "project-grid project-grid-two"
+          : "project-grid";
 
     return (
       '<section class="hero-band">' +
@@ -344,13 +346,17 @@ window.MeoUViews = (function () {
 
       if (officeItems.length > 0 && toolItems.length > 0) {
         var officeGridClass =
-          officeItems.length === 2 || officeItems.length === 4
-            ? "project-grid project-grid-two"
-            : "project-grid";
+          officeItems.length === 4
+            ? "project-grid project-grid-four"
+            : officeItems.length === 2
+              ? "project-grid project-grid-two"
+              : "project-grid";
         var toolsGridClass =
-          toolItems.length === 2 || toolItems.length === 4
-            ? "project-grid project-grid-two"
-            : "project-grid";
+          toolItems.length === 4
+            ? "project-grid project-grid-four"
+            : toolItems.length === 2
+              ? "project-grid project-grid-two"
+              : "project-grid";
 
         return (
           '<div class="product-group-block">' +
@@ -417,9 +423,11 @@ window.MeoUViews = (function () {
     }
 
     var gridClass =
-      filtered.length === 2 || filtered.length === 4
-        ? "project-grid project-grid-two"
-        : "project-grid";
+      filtered.length === 4
+        ? "project-grid project-grid-four"
+        : filtered.length === 2
+          ? "project-grid project-grid-two"
+          : "project-grid";
 
     return (
       '<div class="' +
