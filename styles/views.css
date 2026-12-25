@@ -218,6 +218,33 @@
   padding-bottom: clamp(64px, 8vw, 96px);
 }
 
+.product-group-block + .product-group-block {
+  margin-top: clamp(44px, 6vw, 64px);
+  padding-top: clamp(36px, 5vw, 52px);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.product-group-head {
+  margin-bottom: 24px;
+}
+
+.product-group-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: var(--weight-semibold);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--text-max);
+  margin-bottom: 6px;
+}
+
+.product-group-lead {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
 .empty-state {
   padding: 64px 24px;
   border-radius: var(--radius-card);
@@ -226,12 +253,15 @@
   color: var(--text-secondary);
 }
 
+.legal-page-wrap {
+  padding-bottom: clamp(64px, 8vw, 96px);
+}
+
 .legal-layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   gap: 28px;
   align-items: start;
-  padding-bottom: clamp(64px, 8vw, 96px);
 }
 
 .legal-sidebar {
@@ -840,6 +870,13 @@
   letter-spacing: var(--tracking-caption);
 }
 
+.pd-version-free {
+  padding-left: 12px;
+  border-left: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
 .pd-title {
   font-family: var(--font-display);
   font-size: clamp(42px, 6vw, 68px);
@@ -1032,6 +1069,340 @@ html[data-theme="dark"] .pd-screen-btn:hover {
   line-height: 1.55;
   letter-spacing: -0.012em;
   color: var(--text-secondary);
+}
+
+.pd-guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: clamp(40px, 5vw, 60px);
+  padding-bottom: clamp(44px, 6vw, 68px);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pd-guidance-grid-flush {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 0;
+}
+
+.pd-info-panel {
+  padding: 28px 30px;
+  border-radius: 24px;
+  background-color: var(--bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--inset-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pd-panel-eyebrow {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caption);
+  color: var(--accent-link);
+}
+
+.pd-panel-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+  color: var(--text-max);
+}
+
+.pd-panel-note {
+  font-size: var(--text-body-sm);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.pd-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pd-step-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.pd-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: var(--bg-canvas);
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+.pd-release-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pd-release-date {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+.pd-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.pd-bullet-item {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.pd-bullet-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--text-secondary);
+}
+
+.pd-spec-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pd-spec-email-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.support-block-head {
+  margin-bottom: 30px;
+}
+
+.support-block-head .pd-subsection-heading {
+  margin-bottom: 10px;
+}
+
+.support-block-sub {
+  max-width: 66ch;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.license-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.license-plan-card {
+  padding: 32px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--inset-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.license-plan-card-accent {
+  box-shadow: inset 0 0 0 1px var(--border-hairline), var(--shadow-visual);
+}
+
+.license-plan-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.license-plan-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-max);
+}
+
+.license-plan-price {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: var(--weight-semibold);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-max);
+}
+
+.license-plan-price-note {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}
+
+.license-plan-desc {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.license-plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-glass);
+  flex: 1;
+}
+
+.license-plan-feature {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.license-check-icon {
+  display: inline-flex;
+  color: var(--accent-link);
+  margin-top: 3px;
+}
+
+.license-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.faq-wrap {
+  max-width: 820px;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  border-radius: 20px;
+  background-color: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--inset-card);
+  padding: 20px 24px;
+  transition: box-shadow var(--duration-fast) var(--ease-smooth);
+}
+
+.faq-item[open] {
+  box-shadow: inset 0 0 0 1px var(--border-hairline);
+}
+
+.faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  color: var(--text-max);
+}
+
+.faq-chevron {
+  display: inline-flex;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-spring);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+.support-contact-bar {
+  margin-top: clamp(44px, 6vw, 64px);
+  padding: 28px 32px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--inset-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.support-contact-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-max);
+  margin-bottom: 6px;
+}
+
+.support-contact-sub {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 54ch;
+}
+
+.support-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
 }
 
 .pd-specs-wrap {
@@ -1270,8 +1641,25 @@ html[data-theme="dark"] .pd-screen-btn:hover {
   .contact-grid,
   .legal-grid,
   .pd-screen-grid,
-  .pd-features-grid {
+  .pd-features-grid,
+  .pd-guidance-grid,
+  .license-plans-grid {
     grid-template-columns: 1fr;
+  }
+
+  .license-plan-card,
+  .pd-info-panel,
+  .support-contact-bar {
+    padding: 24px 20px;
+  }
+
+  .faq-item {
+    padding: 18px 20px;
+  }
+
+  .pd-version-free {
+    padding-left: 0;
+    border-left: 0;
   }
 
   .pd-spec-row {

@@ -2,13 +2,61 @@ window.MeoUI18n = (function () {
   var ORDER = ["en", "vi", "zh-CN", "ru", "th", "fr"];
   var DEFAULT_LOCALE = "en";
   var STORAGE_KEY = "meou-lang";
-  var LOCALE_SLUGS = {
-    en: "en-us",
-    vi: "vi-vn",
-    "zh-CN": "zh-cn",
-    ru: "ru-ru",
-    th: "th-th",
-    fr: "fr-fr"
+  var LOCALE_META = {
+    en: {
+      code: "en",
+      label: "English",
+      short: "EN",
+      htmlLang: "en",
+      dateLocale: "en-US",
+      slug: "en-us",
+      file: "/locales/en.js"
+    },
+    vi: {
+      code: "vi",
+      label: "Tiếng Việt",
+      short: "VI",
+      htmlLang: "vi",
+      dateLocale: "vi-VN",
+      slug: "vi-vn",
+      file: "/locales/vi.js"
+    },
+    "zh-CN": {
+      code: "zh-CN",
+      label: "简体中文",
+      short: "中文",
+      htmlLang: "zh-CN",
+      dateLocale: "zh-CN",
+      slug: "zh-cn",
+      file: "/locales/zh-CN.js"
+    },
+    ru: {
+      code: "ru",
+      label: "Русский",
+      short: "RU",
+      htmlLang: "ru",
+      dateLocale: "ru-RU",
+      slug: "ru-ru",
+      file: "/locales/ru.js"
+    },
+    th: {
+      code: "th",
+      label: "ไทย",
+      short: "TH",
+      htmlLang: "th",
+      dateLocale: "th-TH",
+      slug: "th-th",
+      file: "/locales/th.js"
+    },
+    fr: {
+      code: "fr",
+      label: "Français",
+      short: "FR",
+      htmlLang: "fr",
+      dateLocale: "fr-FR",
+      slug: "fr-fr",
+      file: "/locales/fr.js"
+    }
   };
   var SLUG_TO_LOCALE = {
     "en-us": "en",
@@ -18,10 +66,17 @@ window.MeoUI18n = (function () {
     "th-th": "th",
     "fr-fr": "fr"
   };
+
   var currentCode = DEFAULT_LOCALE;
+  var inflightLoads = {};
 
   function getCatalog() {
-    return window.MEOU_LOCALES || {};
+    window.MEOU_LOCALES = window.MEOU_LOCALES || {};
+    return window.MEOU_LOCALES;
+  }
+
+  function isSupportedLocale(code) {
+    return Boolean(code && LOCALE_META[code]);
   }
 
   function getSlugFromPath() {
@@ -37,7 +92,8 @@ window.MeoUI18n = (function () {
   }
 
   function getSlug(code) {
-    return LOCALE_SLUGS[code || currentCode] || "en-us";
+    var meta = LOCALE_META[code || currentCode] || LOCALE_META[DEFAULT_LOCALE];
+    return meta.slug;
   }
 
   function buildPath(route, param, code) {
@@ -77,6 +133,8 @@ window.MeoUI18n = (function () {
       return (
         first === "home" ||
         first === "products" ||
+        first === "support" ||
+        first === "privacy" ||
         first === "legal" ||
         first === "terms" ||
         first === "about"
@@ -112,21 +170,63 @@ window.MeoUI18n = (function () {
   }
 
   function resolveInitialLocale() {
-    var catalog = getCatalog();
     var fromUrl = getLocaleFromPath();
-    if (fromUrl && catalog[fromUrl]) return fromUrl;
+    if (fromUrl && isSupportedLocale(fromUrl)) return fromUrl;
     try {
       var saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && catalog[saved]) return saved;
+      if (saved && isSupportedLocale(saved)) return saved;
     } catch (err) {}
-    return catalog[DEFAULT_LOCALE] ? DEFAULT_LOCALE : Object.keys(catalog)[0] || DEFAULT_LOCALE;
+    return DEFAULT_LOCALE;
+  }
+
+  function loadLocaleScript(code) {
+    var target = isSupportedLocale(code) ? code : DEFAULT_LOCALE;
+    var catalog = getCatalog();
+    if (catalog[target]) {
+      return Promise.resolve(target);
+    }
+    if (inflightLoads[target]) {
+      return inflightLoads[target];
+    }
+    var meta = LOCALE_META[target];
+    inflightLoads[target] = new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = meta.file;
+      script.async = true;
+      script.onload = function () {
+        delete inflightLoads[target];
+        if (getCatalog()[target]) {
+          resolve(target);
+        } else {
+          reject(new Error("Locale bundle did not register: " + target));
+        }
+      };
+      script.onerror = function () {
+        delete inflightLoads[target];
+        reject(new Error("Failed to load locale bundle: " + meta.file));
+      };
+      document.head.appendChild(script);
+    });
+    return inflightLoads[target];
+  }
+
+  function ensureLocale(code) {
+    var target = isSupportedLocale(code) ? code : DEFAULT_LOCALE;
+    return loadLocaleScript(target).catch(function () {
+      if (target !== DEFAULT_LOCALE) {
+        return loadLocaleScript(DEFAULT_LOCALE).catch(function () {
+          return target;
+        });
+      }
+      return target;
+    });
   }
 
   function init() {
     currentCode = resolveInitialLocale();
-    var dict = getDict();
-    if (dict && dict.meta && dict.meta.htmlLang) {
-      document.documentElement.setAttribute("lang", dict.meta.htmlLang);
+    var meta = LOCALE_META[currentCode] || LOCALE_META[DEFAULT_LOCALE];
+    if (meta && meta.htmlLang) {
+      document.documentElement.setAttribute("lang", meta.htmlLang);
     }
     try {
       if (getLocaleFromPath()) {
@@ -151,23 +251,22 @@ window.MeoUI18n = (function () {
   }
 
   function getAvailableLocales() {
-    var catalog = getCatalog();
-    return ORDER.filter(function (code) {
-      return Boolean(catalog[code]);
-    }).map(function (code) {
-      return catalog[code].meta;
+    return ORDER.map(function (code) {
+      return LOCALE_META[code];
     });
   }
 
   function setLocale(code, options) {
+    if (!isSupportedLocale(code)) return false;
     var catalog = getCatalog();
     if (!catalog[code]) return false;
     currentCode = code;
     try {
       localStorage.setItem(STORAGE_KEY, code);
     } catch (err) {}
-    if (catalog[code].meta && catalog[code].meta.htmlLang) {
-      document.documentElement.setAttribute("lang", catalog[code].meta.htmlLang);
+    var meta = LOCALE_META[code];
+    if (meta && meta.htmlLang) {
+      document.documentElement.setAttribute("lang", meta.htmlLang);
     }
     if (!options || options.updateUrl !== false) {
       syncUrlWithLocale(code, true);
@@ -214,8 +313,8 @@ window.MeoUI18n = (function () {
       );
     }
     try {
-      var dict = getDict();
-      var dateLocale = (dict.meta && dict.meta.dateLocale) || "en-US";
+      var meta = LOCALE_META[currentCode] || LOCALE_META[DEFAULT_LOCALE];
+      var dateLocale = (meta && meta.dateLocale) || "en-US";
       var dt = new Date(Date.UTC(year, month - 1, day));
       return new Intl.DateTimeFormat(dateLocale, {
         year: "numeric",
@@ -261,21 +360,21 @@ window.MeoUI18n = (function () {
     return {
       id: rawProject.id,
       name: rawProject.name,
-      status: rawProject.status,
-      featured: rawProject.featured,
+      category: rawProject.category || "utilities",
+      group: rawProject.group || "tools",
+      featured: Boolean(rawProject.featured),
       version: rawProject.version,
+      releaseDate: rawProject.releaseDate || "",
+      installType: rawProject.installType || "msi",
       icon: rawProject.icon,
-      previewImage: rawProject.previewImage,
       tags: loc.tags || fb.tags || rawProject.tags || [],
       link: rawProject.link,
       linkLabel: linkLabel,
-      repoUrl: rawProject.repoUrl,
       websiteUrl: rawProject.websiteUrl,
       websiteLabel: websiteLabel,
       contactEmail: rawProject.contactEmail,
       screens: screens,
       platform: loc.platform || fb.platform || "",
-      delivery: loc.delivery || fb.delivery || "",
       shortDescription:
         loc.shortDescription || fb.shortDescription || rawProject.shortDescription || "",
       longDescription:
@@ -285,7 +384,7 @@ window.MeoUI18n = (function () {
       highlights: loc.highlights || fb.highlights || rawProject.highlights || [],
       features: loc.features || fb.features || [],
       specs: loc.specs || fb.specs || [],
-      uninstallNote: loc.uninstallNote || fb.uninstallNote || "",
+      releaseNotes: loc.releaseNotes || fb.releaseNotes || [],
       legal: {
         license: locLegal.license || fbLegal.license || rawLegal.license || "",
         usageScope:
@@ -362,6 +461,15 @@ window.MeoUI18n = (function () {
         lead: (dict.terms && dict.terms.lead) || "",
         lastUpdated: (base.terms && base.terms.lastUpdated) || "",
         sections: (dict.terms && dict.terms.sections) || []
+      },
+      privacy: {
+        title: (dict.privacy && dict.privacy.title) || "",
+        lead: (dict.privacy && dict.privacy.lead) || "",
+        lastUpdated:
+          (base.privacy && base.privacy.lastUpdated) ||
+          (base.terms && base.terms.lastUpdated) ||
+          "",
+        sections: (dict.privacy && dict.privacy.sections) || []
       }
     };
   }
@@ -370,6 +478,8 @@ window.MeoUI18n = (function () {
 
   return {
     init: init,
+    ensureLocale: ensureLocale,
+    isSupportedLocale: isSupportedLocale,
     getLocale: getLocale,
     getLocaleFromPath: getLocaleFromPath,
     getSlug: getSlug,

@@ -24,7 +24,6 @@
   var mobileNavList = document.getElementById("mobile-nav-list");
   var navTrack = document.getElementById("nav-track");
   var navIndicator = document.getElementById("nav-indicator");
-  var langPicker = document.getElementById("lang-picker");
   var langTrigger = document.getElementById("lang-trigger");
   var langMenu = document.getElementById("lang-menu");
   var mobileLangLabel = document.getElementById("mobile-lang-label");
@@ -38,6 +37,8 @@
     "home",
     "products",
     "product",
+    "support",
+    "privacy",
     "legal",
     "terms",
     "about",
@@ -52,6 +53,7 @@
     filter: "all",
     activeProductId: null,
     activeUninstallId: null,
+    legalHasUrlParam: false,
     selectedLegalId:
       (window.MEOU_PROJECTS && window.MEOU_PROJECTS[0] && window.MEOU_PROJECTS[0].id) ||
       null
@@ -87,9 +89,19 @@
       var prod = getProjectById(param);
       return prod ? prod.name : nav.products || "Products";
     }
-    if (route === "legal") return nav.legalFull || "Project Legal";
-    if (route === "terms") return nav.termsFull || "Terms";
-    if (route === "about") return nav.aboutFull || "About";
+    if (route === "support") return nav.supportFull || "Support & Licensing";
+    if (route === "privacy") return nav.privacyFull || "Privacy Policy";
+    if (route === "legal") {
+      if (param) {
+        var legalProd = getProjectById(param);
+        if (legalProd) {
+          return legalProd.name + " — " + (nav.legalFull || "Product Legal");
+        }
+      }
+      return nav.legalFull || "Product Legal";
+    }
+    if (route === "terms") return nav.termsFull || "Terms & Conditions";
+    if (route === "about") return nav.aboutFull || "About & Contact";
     if (route === "uninstall") {
       var p = getProjectById(param);
       return i18n.formatTemplate(u.pageTitle || "Thank you", {
@@ -316,8 +328,7 @@
       var r = el.getAttribute("data-route");
       if (r === "home") el.textContent = nav.home;
       else if (r === "products") el.textContent = nav.products;
-      else if (r === "legal") el.textContent = nav.legalFull;
-      else if (r === "terms") el.textContent = nav.termsFull;
+      else if (r === "support") el.textContent = nav.supportFull;
       else if (r === "about") el.textContent = nav.aboutFull;
       el.setAttribute("href", i18n.buildPath(r));
     });
@@ -370,12 +381,12 @@
   }
 
   function updateNavActiveState() {
-    var navHighlight =
-      state.route === "product"
-        ? "products"
-        : state.route === "uninstall" || state.route === "notFound"
-          ? null
-          : state.route;
+    var navHighlight = null;
+    if (state.route === "home" || state.route === "products" || state.route === "support" || state.route === "about") {
+      navHighlight = state.route;
+    } else if (state.route === "product") {
+      navHighlight = "products";
+    }
 
     document.querySelectorAll(".nav-item").forEach(function (item) {
       var active = Boolean(navHighlight) && item.getAttribute("data-route") === navHighlight;
@@ -408,11 +419,18 @@
       return { route: "notFound", param: null, fromHash: fromHash };
     }
     var first = segments[0].toLowerCase();
-    var second = segments[1] ? decodeURIComponent(segments[1]) : null;
+    var second = null;
+    try {
+      second = segments[1] ? decodeURIComponent(segments[1]) : null;
+    } catch (err) {
+      return { route: "notFound", param: null, fromHash: fromHash };
+    }
     if (segments.length === 1) {
       if (
         first === "home" ||
         first === "products" ||
+        first === "support" ||
+        first === "privacy" ||
         first === "legal" ||
         first === "terms" ||
         first === "about"
@@ -548,12 +566,20 @@
     var dict = i18n.getDict();
     var siteOrigin = (studio.siteUrl || "https://meoustudio.onrender.com").replace(/\/+$/, "");
     var seoRoute = state.route;
+    var isNoIndexRoute = seoRoute === "uninstall" || seoRoute === "notFound";
     var seoParam =
-      seoRoute === "product" || seoRoute === "uninstall" ? titleParam : null;
-    var canonicalPath = i18n.buildPath(seoRoute, seoParam);
-    var canonicalUrl = siteOrigin + canonicalPath;
+      seoRoute === "product" ||
+      seoRoute === "uninstall" ||
+      (seoRoute === "legal" && state.legalHasUrlParam)
+        ? titleParam
+        : null;
+    var canonicalUrl = isNoIndexRoute
+      ? ""
+      : siteOrigin + i18n.buildPath(seoRoute, seoParam);
 
-    var description = (studio.heroTagline || "") + (dict.footer && dict.footer.tagline ? " " + dict.footer.tagline : "");
+    var description =
+      (studio.heroTagline || "") +
+      (dict.footer && dict.footer.tagline ? " " + dict.footer.tagline : "");
     var imagePath = studio.logo || "/assets/icons/meou-studio.webp";
 
     if (seoRoute === "products" && dict.products && dict.products.lead) {
@@ -568,6 +594,10 @@
           imagePath = prod.icon;
         }
       }
+    } else if (seoRoute === "support" && dict.support && dict.support.lead) {
+      description = dict.support.lead;
+    } else if (seoRoute === "privacy" && dict.privacy && dict.privacy.lead) {
+      description = dict.privacy.lead;
     } else if (seoRoute === "legal" && dict.legal && dict.legal.lead) {
       description = dict.legal.lead;
     } else if (seoRoute === "terms" && dict.terms && dict.terms.lead) {
@@ -576,6 +606,8 @@
       description = dict.about.lead;
     } else if (seoRoute === "uninstall" && dict.uninstall && dict.uninstall.lead) {
       description = dict.uninstall.lead;
+    } else if (seoRoute === "notFound" && dict.notFound && dict.notFound.message) {
+      description = dict.notFound.message;
     }
 
     description = String(description || "").trim();
@@ -593,11 +625,20 @@
       metaDescription.setAttribute("content", description);
     }
     if (linkCanonical) {
-      linkCanonical.setAttribute("href", canonicalUrl);
+      if (canonicalUrl) {
+        linkCanonical.setAttribute("href", canonicalUrl);
+      } else {
+        linkCanonical.removeAttribute("href");
+      }
     }
     if (ogTitle) ogTitle.setAttribute("content", pageTitle);
     if (ogDescription && description) ogDescription.setAttribute("content", description);
-    if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+    if (ogUrl) {
+      ogUrl.setAttribute(
+        "content",
+        canonicalUrl || siteOrigin + (window.location.pathname || "/")
+      );
+    }
     if (ogImage) ogImage.setAttribute("content", imageUrl);
     if (ogLocale) ogLocale.setAttribute("content", ogLocaleMap[i18n.getLocale()] || "en_US");
     if (twitterTitle) twitterTitle.setAttribute("content", pageTitle);
@@ -611,7 +652,7 @@
       node.parentNode.removeChild(node);
     });
 
-    if (seoRoute !== "uninstall" && seoRoute !== "notFound") {
+    if (!isNoIndexRoute) {
       var locales = i18n.getAvailableLocales();
       var hreflangMap = {
         en: "en-US",
@@ -665,8 +706,14 @@
         getProjectById(state.activeProductId),
         projects
       );
+    } else if (state.route === "support") {
+      main.innerHTML = views.renderSupport(studio);
+    } else if (state.route === "privacy") {
+      main.innerHTML = views.renderPrivacy(studio);
+      setupTermsObserver();
     } else if (state.route === "legal") {
-      main.innerHTML = views.renderLegal(projects, state.selectedLegalId);
+      titleParam = state.legalHasUrlParam ? state.selectedLegalId : null;
+      main.innerHTML = views.renderLegal(projects, state.selectedLegalId, studio);
     } else if (state.route === "terms") {
       main.innerHTML = views.renderTerms(studio);
       setupTermsObserver();
@@ -698,7 +745,11 @@
 
     updateNavActiveState();
     if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      } catch (err) {
+        window.scrollTo(0, 0);
+      }
     }
   }
 
@@ -711,12 +762,17 @@
       state.activeProductId = param || null;
     } else if (validRoute === "uninstall") {
       state.activeUninstallId = param || null;
-    } else if (validRoute === "legal" && param) {
-      var exists = projects.some(function (item) {
-        return item.id === param;
-      });
-      if (exists) {
-        state.selectedLegalId = param;
+    } else if (validRoute === "legal") {
+      if (param) {
+        var exists = projects.some(function (item) {
+          return item.id === param;
+        });
+        if (exists) {
+          state.selectedLegalId = param;
+          state.legalHasUrlParam = true;
+        }
+      } else {
+        state.legalHasUrlParam = false;
       }
     }
 
@@ -762,12 +818,14 @@
       setMobileMenuOpen(false);
       return;
     }
-    if (!i18n.setLocale(nextCode)) return;
     setLangMenuOpen(false);
     setMobileMenuOpen(false);
-    syncStaticChrome();
-    renderCurrentRoute(false, false);
-    requestAnimationFrame(syncNavIndicators);
+    i18n.ensureLocale(nextCode).then(function (loadedCode) {
+      if (!i18n.setLocale(loadedCode)) return;
+      syncStaticChrome();
+      renderCurrentRoute(false, false);
+      requestAnimationFrame(syncNavIndicators);
+    });
   }
 
   function handleFilterChange(nextFilter) {
@@ -777,17 +835,19 @@
     var projects = getProjects();
     var p = i18n.getDict().products || {};
     var filterBar = document.getElementById("status-filter");
-    filterBar.querySelectorAll(".segment-btn").forEach(function (btn) {
-      var active = btn.getAttribute("data-filter") === nextFilter;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-selected", active ? "true" : "false");
-    });
+    if (filterBar) {
+      filterBar.querySelectorAll(".segment-btn").forEach(function (btn) {
+        var active = btn.getAttribute("data-filter") === nextFilter;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      });
+    }
 
     var filteredCount =
       nextFilter === "all"
         ? projects.length
         : projects.filter(function (item) {
-            return item.status === nextFilter;
+            return item.group === nextFilter;
           }).length;
 
     var countEl = document.getElementById("products-count");
@@ -812,7 +872,9 @@
   function handleLegalSelect(projectId) {
     var project = getProjectById(projectId);
     if (!project) return;
+    var studio = getStudio();
     state.selectedLegalId = project.id;
+    state.legalHasUrlParam = true;
 
     document.querySelectorAll(".legal-nav-btn").forEach(function (btn) {
       var active = btn.getAttribute("data-select-legal") === project.id;
@@ -822,7 +884,7 @@
 
     var dossierWrap = document.getElementById("legal-dossier-wrap");
     if (dossierWrap) {
-      dossierWrap.innerHTML = views.renderLegalDossier(project);
+      dossierWrap.innerHTML = views.renderLegalDossier(project, studio);
     }
 
     if (
@@ -836,6 +898,9 @@
         i18n.buildPath("legal", project.id)
       );
     }
+
+    document.title = getRouteTitle("legal", project.id) + " — " + studio.name;
+    updateSeoMeta(studio, document.title, project.id);
   }
 
   function handleCopyLegal(projectId) {
@@ -900,11 +965,26 @@
 
     var lightboxBtn = event.target.closest("[data-open-lightbox]");
     if (lightboxBtn) {
-      window.MeoUModal.open(
-        lightboxBtn.getAttribute("data-open-lightbox"),
-        lightboxBtn.getAttribute("data-lightbox-caption"),
-        lightboxBtn
-      );
+      var showcase = lightboxBtn.closest(".pd-showcase-band");
+      if (showcase && typeof window.MeoUModal.openGallery === "function") {
+        var btns = Array.prototype.slice.call(
+          showcase.querySelectorAll("[data-open-lightbox]")
+        );
+        var items = btns.map(function (b) {
+          return {
+            src: b.getAttribute("data-open-lightbox"),
+            caption: b.getAttribute("data-lightbox-caption") || ""
+          };
+        });
+        var idx = Math.max(0, btns.indexOf(lightboxBtn));
+        window.MeoUModal.openGallery(items, idx, lightboxBtn);
+      } else {
+        window.MeoUModal.open(
+          lightboxBtn.getAttribute("data-open-lightbox"),
+          lightboxBtn.getAttribute("data-lightbox-caption"),
+          lightboxBtn
+        );
+      }
       return;
     }
 
@@ -987,7 +1067,7 @@
     }
   }
 
-  function init() {
+  function boot() {
     mobileMenuBtn.innerHTML = icons.menu;
     syncStaticChrome();
 
@@ -1012,10 +1092,14 @@
     window.addEventListener("popstate", function () {
       var pathLocale = i18n.getLocaleFromPath();
       if (pathLocale && pathLocale !== i18n.getLocale()) {
-        i18n.setLocale(pathLocale, { updateUrl: false });
-        syncStaticChrome();
+        i18n.ensureLocale(pathLocale).then(function (loadedCode) {
+          i18n.setLocale(loadedCode, { updateUrl: false });
+          syncStaticChrome();
+          navigateFromLocation(false);
+        });
+      } else {
+        navigateFromLocation(false);
       }
-      navigateFromLocation(false);
     });
 
     skipLink.addEventListener("click", function (event) {
@@ -1040,5 +1124,8 @@
     navigateFromLocation(false);
   }
 
-  init();
+  i18n.ensureLocale(i18n.getLocale()).then(function (loadedCode) {
+    i18n.setLocale(loadedCode, { updateUrl: false });
+    boot();
+  });
 })();

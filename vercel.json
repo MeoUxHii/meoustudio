@@ -1,6 +1,8 @@
 {
   "rewrites": [
     { "source": "/(en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)", "destination": "/index.html" },
-    { "source": "/(en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)/(.*)", "destination": "/index.html" }
+    { "source": "/(en-us|vi-vn|zh-cn|ru-ru|th-th|fr-fr)/(.*)", "destination": "/index.html" },
+    { "source": "/(home|products|support|privacy|legal|terms|about)", "destination": "/index.html" },
+    { "source": "/(products|legal|uninstall)/(.*)", "destination": "/index.html" }
   ]
 }

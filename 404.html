@@ -7,6 +7,12 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" href="/assets/icons/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
     <script>
       (function () {
         try {
@@ -30,14 +36,14 @@
         <div class="container">
           <div class="not-found-inner">
             <div class="not-found-code tabular" aria-hidden="true">404</div>
-            <h1 class="not-found-title">Page not found.</h1>
-            <p class="not-found-desc">
+            <h1 class="not-found-title" id="nf-title">Page not found.</h1>
+            <p class="not-found-desc" id="nf-desc">
               The page you're looking for doesn't exist or may have moved.
             </p>
             <div class="not-found-actions">
-              <a href="/en-us" class="btn-primary">Back to home</a>
-              <a href="/en-us/products" class="text-link">
-                <span class="text-link-label">Explore products</span>
+              <a href="/en-us" class="btn-primary" id="nf-home">Back to home</a>
+              <a href="/en-us/products" class="text-link" id="nf-products">
+                <span class="text-link-label" id="nf-products-label">Explore products</span>
                 <span class="text-link-arrow" aria-hidden="true">›</span>
               </a>
             </div>
@@ -45,5 +51,67 @@
         </div>
       </section>
     </main>
+    <script>
+      (function () {
+        try {
+          var map = {
+            en: { slug: "en-us", lang: "en" },
+            vi: {
+              slug: "vi-vn",
+              lang: "vi",
+              title: "Không tìm thấy trang.",
+              desc: "Địa chỉ bạn vừa truy cập không tồn tại hoặc đã được di chuyển.",
+              home: "Về trang chủ",
+              products: "Xem sản phẩm"
+            },
+            "zh-CN": {
+              slug: "zh-cn",
+              lang: "zh-CN",
+              title: "未找到页面。",
+              desc: "您访问的地址不存在或已被移动。",
+              home: "返回首页",
+              products: "浏览产品"
+            },
+            ru: {
+              slug: "ru-ru",
+              lang: "ru",
+              title: "Страница не найдена.",
+              desc: "Запрошенный адрес не существует или был перемещён.",
+              home: "На главную",
+              products: "К продуктам"
+            },
+            th: {
+              slug: "th-th",
+              lang: "th",
+              title: "ไม่พบหน้าที่ต้องการ",
+              desc: "ลิงก์ที่คุณเปิดไม่มีอยู่หรืออาจถูกย้ายไปแล้ว",
+              home: "กลับหน้าแรก",
+              products: "ดูผลิตภัณฑ์"
+            },
+            fr: {
+              slug: "fr-fr",
+              lang: "fr",
+              title: "Page introuvable.",
+              desc: "L'adresse demandée n'existe pas ou a été déplacée.",
+              home: "Retour à l'accueil",
+              products: "Voir les produits"
+            }
+          };
+          var saved = localStorage.getItem("meou-lang");
+          var cfg = map[saved] || map.en;
+          document.documentElement.setAttribute("lang", cfg.lang);
+          var homeLink = document.getElementById("nf-home");
+          var prodLink = document.getElementById("nf-products");
+          if (homeLink) homeLink.setAttribute("href", "/" + cfg.slug);
+          if (prodLink) prodLink.setAttribute("href", "/" + cfg.slug + "/products");
+          if (cfg.title) {
+            document.getElementById("nf-title").textContent = cfg.title;
+            document.getElementById("nf-desc").textContent = cfg.desc;
+            homeLink.textContent = cfg.home;
+            document.getElementById("nf-products-label").textContent = cfg.products;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>

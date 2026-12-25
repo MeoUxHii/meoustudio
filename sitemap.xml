@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://meoustudio.onrender.com/en-us</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us" />
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us" />
@@ -28,7 +28,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us" />
@@ -41,7 +41,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us" />
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us" />
@@ -67,7 +67,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us" />
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/products</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products" />
@@ -93,7 +93,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products" />
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products" />
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products" />
@@ -132,7 +132,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products" />
@@ -145,7 +145,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products" />
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/products/capshot</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/capshot" />
@@ -171,7 +171,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products/capshot</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/capshot" />
@@ -184,7 +184,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products/capshot</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/capshot" />
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products/capshot</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/capshot" />
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products/capshot</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/capshot" />
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products/capshot</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/capshot" />
@@ -236,7 +236,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/products/exgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/exgrid" />
@@ -249,7 +249,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products/exgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/exgrid" />
@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products/exgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/exgrid" />
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products/exgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/exgrid" />
@@ -288,7 +288,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products/exgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/exgrid" />
@@ -301,7 +301,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products/exgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/exgrid" />
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/products/wordgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
@@ -327,7 +327,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products/wordgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
@@ -340,7 +340,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products/wordgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products/wordgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
@@ -366,7 +366,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products/wordgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
@@ -379,7 +379,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products/wordgrid</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
@@ -391,8 +391,86 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/wordgrid" />
   </url>
   <url>
+    <loc>https://meoustudio.onrender.com/en-us/products/slidex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/vi-vn/products/slidex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/zh-cn/products/slidex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/ru-ru/products/slidex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/th-th/products/slidex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/fr-fr/products/slidex</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/products/slidex" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/slidex" />
+  </url>
+  <url>
     <loc>https://meoustudio.onrender.com/en-us/products/meou-note</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-note" />
@@ -405,7 +483,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products/meou-note</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-note" />
@@ -418,7 +496,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products/meou-note</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-note" />
@@ -431,7 +509,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products/meou-note</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-note" />
@@ -444,7 +522,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products/meou-note</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-note" />
@@ -457,7 +535,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products/meou-note</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-note" />
@@ -470,7 +548,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/products/meou-voice</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-voice" />
@@ -483,7 +561,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products/meou-voice</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-voice" />
@@ -496,7 +574,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products/meou-voice</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-voice" />
@@ -509,7 +587,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products/meou-voice</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-voice" />
@@ -522,7 +600,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products/meou-voice</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-voice" />
@@ -535,7 +613,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products/meou-voice</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-voice" />
@@ -548,7 +626,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/products/meou-magic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
@@ -561,7 +639,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/products/meou-magic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
@@ -574,7 +652,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/products/meou-magic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
@@ -587,7 +665,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/products/meou-magic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
@@ -600,7 +678,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/products/meou-magic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
@@ -613,7 +691,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/products/meou-magic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
@@ -625,8 +703,86 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/products/meou-magic" />
   </url>
   <url>
+    <loc>https://meoustudio.onrender.com/en-us/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/support" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/support" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/support" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/support" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/support" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/support" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/vi-vn/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/support" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/support" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/support" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/support" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/support" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/support" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/zh-cn/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/support" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/support" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/support" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/support" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/support" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/support" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/ru-ru/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/support" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/support" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/support" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/support" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/support" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/support" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/th-th/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/support" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/support" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/support" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/support" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/support" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/support" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/fr-fr/support</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/support" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/support" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/support" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/support" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/support" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/support" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/support" />
+  </url>
+  <url>
     <loc>https://meoustudio.onrender.com/en-us/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/about" />
@@ -639,7 +795,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/about" />
@@ -652,7 +808,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/about" />
@@ -665,7 +821,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/about" />
@@ -678,7 +834,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/about" />
@@ -691,7 +847,7 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/about" />
@@ -703,10 +859,88 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/about" />
   </url>
   <url>
-    <loc>https://meoustudio.onrender.com/en-us/legal</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://meoustudio.onrender.com/en-us/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/privacy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/vi-vn/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/privacy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/zh-cn/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/privacy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/ru-ru/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/privacy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/th-th/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/privacy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/fr-fr/privacy</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/privacy" />
+    <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/privacy" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/privacy" />
+    <xhtml:link rel="alternate" hreflang="ru-RU" href="https://meoustudio.onrender.com/ru-ru/privacy" />
+    <xhtml:link rel="alternate" hreflang="th-TH" href="https://meoustudio.onrender.com/th-th/privacy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://meoustudio.onrender.com/fr-fr/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://meoustudio.onrender.com/en-us/privacy" />
+  </url>
+  <url>
+    <loc>https://meoustudio.onrender.com/en-us/legal</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/legal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/legal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/legal" />
@@ -717,9 +951,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/legal</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/legal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/legal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/legal" />
@@ -730,9 +964,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/legal</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/legal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/legal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/legal" />
@@ -743,9 +977,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/legal</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/legal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/legal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/legal" />
@@ -756,9 +990,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/legal</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/legal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/legal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/legal" />
@@ -769,9 +1003,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/legal</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/legal" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/legal" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/legal" />
@@ -782,9 +1016,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/en-us/terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/terms" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/terms" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/terms" />
@@ -795,9 +1029,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/vi-vn/terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/terms" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/terms" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/terms" />
@@ -808,9 +1042,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/zh-cn/terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/terms" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/terms" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/terms" />
@@ -821,9 +1055,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/ru-ru/terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/terms" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/terms" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/terms" />
@@ -834,9 +1068,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/th-th/terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/terms" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/terms" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/terms" />
@@ -847,9 +1081,9 @@
   </url>
   <url>
     <loc>https://meoustudio.onrender.com/fr-fr/terms</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://meoustudio.onrender.com/en-us/terms" />
     <xhtml:link rel="alternate" hreflang="vi-VN" href="https://meoustudio.onrender.com/vi-vn/terms" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://meoustudio.onrender.com/zh-cn/terms" />

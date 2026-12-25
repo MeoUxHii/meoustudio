@@ -5,7 +5,7 @@ window.MEOU_STUDIO = {
   foundedYear: 2025,
   copyrightRange: "2025–2026",
   generalEmail: "meoustudio@meou.com",
-  legalEmail: "legal.meoustudio@meou.com",
+  legalEmail: "legal@meou.com",
   contacts: [
     {
       id: "email",
@@ -15,8 +15,8 @@ window.MEOU_STUDIO = {
     },
     {
       id: "legal-email",
-      value: "legal.meoustudio@meou.com",
-      href: "mailto:legal.meoustudio@meou.com",
+      value: "legal@meou.com",
+      href: "mailto:legal@meou.com",
       copyable: true
     },
     {
@@ -33,6 +33,9 @@ window.MEOU_STUDIO = {
     }
   ],
   terms: {
-    lastUpdated: "2026-12-24"
+    lastUpdated: "2026-12-25"
+  },
+  privacy: {
+    lastUpdated: "2026-12-25"
   }
 };

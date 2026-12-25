@@ -39,25 +39,28 @@ window.MeoUViews = (function () {
     );
   }
 
-  function isPlaceholderLink(url) {
-    return !url || url === "#" || String(url).startsWith("#placeholder-");
-  }
-
   function formatDate(isoDate) {
     return getI18n().formatDate(isoDate);
   }
 
-  function getStatusMeta(status) {
+  function getCategoryMeta(category) {
     var p = getI18n().getDict().products || {};
-    if (status === "completed") {
+    var cats = p.categories || {};
+    if (category === "office") {
       return {
-        label: p.statusCompleted || "Completed",
-        className: "status-completed"
+        label: cats.office || "Office",
+        className: "category-office"
+      };
+    }
+    if (category === "entertainment") {
+      return {
+        label: cats.entertainment || "Media",
+        className: "category-media"
       };
     }
     return {
-      label: p.statusInProgress || "In progress",
-      className: "status-in-progress"
+      label: cats.utilities || "Utility",
+      className: "category-utility"
     };
   }
 
@@ -110,10 +113,10 @@ window.MeoUViews = (function () {
       '<div class="' +
       className +
       '" aria-hidden="true">' +
-      '<div class="wire-frame">' +
-      '<div class="wire-glyph">' +
+      '<div class="app-icon-tile">' +
+      '<span class="hero-dock-fallback">' +
       monogram +
-      "</div>" +
+      "</span>" +
       "</div>" +
       "</div>"
     );
@@ -144,7 +147,7 @@ window.MeoUViews = (function () {
   function renderProjectCard(project, options) {
     var alt = options && options.alt;
     var p = getI18n().getDict().products || {};
-    var statusMeta = getStatusMeta(project.status);
+    var catMeta = getCategoryMeta(project.category);
     var productUrl = routeHref("product", project.id);
 
     return (
@@ -158,10 +161,10 @@ window.MeoUViews = (function () {
       '<h3 class="project-card-title">' +
       escapeHtml(project.name) +
       "</h3>" +
-      '<span class="status-badge ' +
-      statusMeta.className +
+      '<span class="category-badge ' +
+      catMeta.className +
       '">' +
-      escapeHtml(statusMeta.label) +
+      escapeHtml(catMeta.label) +
       "</span>" +
       "</div>" +
       '<p class="project-card-desc">' +
@@ -195,13 +198,15 @@ window.MeoUViews = (function () {
       return item.featured;
     });
     if (featured.length === 0) {
-      featured = projects.slice(0, 3);
+      featured = projects.slice(0, 4);
     } else {
-      featured = featured.slice(0, 3);
+      featured = featured.slice(0, 4);
     }
 
     var gridClass =
-      featured.length === 2 ? "project-grid project-grid-two" : "project-grid";
+      featured.length === 2 || featured.length === 4
+        ? "project-grid project-grid-two"
+        : "project-grid";
 
     return (
       '<section class="hero-band">' +
@@ -265,7 +270,7 @@ window.MeoUViews = (function () {
       '<div class="container">' +
       '<div class="section-header-row">' +
       '<h2 class="section-title">' +
-      escapeHtml(h.featuredTitle || "Featured") +
+      escapeHtml(h.featuredTitle || "Featured products") +
       "</h2>" +
       '<a href="' +
       escapeHtml(routeHref("products")) +
@@ -294,10 +299,10 @@ window.MeoUViews = (function () {
       escapeHtml(h.approachTitle || "Approach") +
       "</h2>" +
       '<a href="' +
-      escapeHtml(routeHref("legal")) +
-      '" class="text-link" data-route="legal">' +
+      escapeHtml(routeHref("support")) +
+      '" class="text-link" data-route="support">' +
       '<span class="text-link-label">' +
-      escapeHtml(h.legalCta || "Project legal") +
+      escapeHtml(h.approachCta || "Support & licensing") +
       "</span>" +
       '<span class="text-link-arrow" aria-hidden="true">›</span>' +
       "</a>" +
@@ -328,18 +333,84 @@ window.MeoUViews = (function () {
 
   function renderProductsGrid(projects, filter) {
     var p = getI18n().getDict().products || {};
+
+    if (filter === "all") {
+      var officeItems = projects.filter(function (item) {
+        return item.group === "office";
+      });
+      var toolItems = projects.filter(function (item) {
+        return item.group !== "office";
+      });
+
+      if (officeItems.length > 0 && toolItems.length > 0) {
+        var officeGridClass =
+          officeItems.length === 2 || officeItems.length === 4
+            ? "project-grid project-grid-two"
+            : "project-grid";
+        var toolsGridClass =
+          toolItems.length === 2 || toolItems.length === 4
+            ? "project-grid project-grid-two"
+            : "project-grid";
+
+        return (
+          '<div class="product-group-block">' +
+          '<div class="product-group-head">' +
+          '<h2 class="product-group-title">' +
+          escapeHtml(p.groupOfficeTitle || "Office suite") +
+          "</h2>" +
+          (p.groupOfficeLead
+            ? '<p class="product-group-lead">' +
+              escapeHtml(p.groupOfficeLead) +
+              "</p>"
+            : "") +
+          "</div>" +
+          '<div class="' +
+          officeGridClass +
+          '">' +
+          officeItems
+            .map(function (project) {
+              return renderProjectCard(project, { alt: true });
+            })
+            .join("") +
+          "</div>" +
+          "</div>" +
+          '<div class="product-group-block">' +
+          '<div class="product-group-head">' +
+          '<h2 class="product-group-title">' +
+          escapeHtml(p.groupToolsTitle || "Utilities & daily apps") +
+          "</h2>" +
+          (p.groupToolsLead
+            ? '<p class="product-group-lead">' +
+              escapeHtml(p.groupToolsLead) +
+              "</p>"
+            : "") +
+          "</div>" +
+          '<div class="' +
+          toolsGridClass +
+          '">' +
+          toolItems
+            .map(function (project) {
+              return renderProjectCard(project, { alt: true });
+            })
+            .join("") +
+          "</div>" +
+          "</div>"
+        );
+      }
+    }
+
     var filtered =
       filter === "all"
         ? projects
         : projects.filter(function (item) {
-            return item.status === filter;
+            return item.group === filter;
           });
 
     if (filtered.length === 0) {
       return (
         '<div class="empty-state">' +
         "<p>" +
-        escapeHtml(p.emptyState || "No projects found.") +
+        escapeHtml(p.emptyState || "No products found.") +
         "</p>" +
         "</div>"
       );
@@ -366,31 +437,23 @@ window.MeoUViews = (function () {
   function renderProducts(projects, activeFilter) {
     var i18n = getI18n();
     var p = i18n.getDict().products || {};
-    var completedCount = projects.filter(function (item) {
-      return item.status === "completed";
+    var officeCount = projects.filter(function (item) {
+      return item.group === "office";
     }).length;
-    var inProgressCount = projects.length - completedCount;
+    var toolsCount = projects.length - officeCount;
 
     var filters = [
       { id: "all", label: p.filterAll || "All", count: projects.length },
-      {
-        id: "in-progress",
-        label: p.filterInProgress || "In progress",
-        count: inProgressCount
-      },
-      {
-        id: "completed",
-        label: p.filterCompleted || "Completed",
-        count: completedCount
-      }
+      { id: "office", label: p.filterOffice || "Office suite", count: officeCount },
+      { id: "tools", label: p.filterTools || "Utilities & media", count: toolsCount }
     ];
 
     var currentCount =
       activeFilter === "all"
         ? projects.length
-        : activeFilter === "completed"
-          ? completedCount
-          : inProgressCount;
+        : activeFilter === "office"
+          ? officeCount
+          : toolsCount;
 
     return (
       '<section class="page-header">' +
@@ -452,8 +515,8 @@ window.MeoUViews = (function () {
   function renderProductDetail(project, allProjects) {
     var i18n = getI18n();
     var dict = i18n.getDict();
+    var pDict = dict.products || {};
     var pd = dict.productPage || {};
-    var m = dict.modal || {};
 
     if (!project) {
       return (
@@ -477,8 +540,7 @@ window.MeoUViews = (function () {
       ? ' target="_blank" rel="noopener noreferrer"'
       : "";
     var safeWebsite = project.websiteUrl ? sanitizeHref(project.websiteUrl) : "";
-    var safeRepo = project.repoUrl ? sanitizeHref(project.repoUrl) : "";
-    var statusMeta = getStatusMeta(project.status);
+    var catMeta = getCategoryMeta(project.category);
     var siblings = allProjects
       .filter(function (item) {
         return item.id !== project.id;
@@ -497,7 +559,7 @@ window.MeoUViews = (function () {
         escapeHtml(sanitizeHref(mainScreen.src)) +
         '" data-lightbox-caption="' +
         escapeHtml(mainScreen.caption || project.name) +
-        '">' +
+        '" data-lightbox-index="0">' +
         '<img src="' +
         escapeHtml(sanitizeHref(mainScreen.src)) +
         '" alt="' +
@@ -513,13 +575,15 @@ window.MeoUViews = (function () {
         (subScreens.length > 0
           ? '<div class="pd-screen-grid">' +
             subScreens
-              .map(function (screen) {
+              .map(function (screen, idx) {
                 return (
                   '<figure class="pd-screen-card">' +
                   '<button type="button" class="pd-screen-btn" data-open-lightbox="' +
                   escapeHtml(sanitizeHref(screen.src)) +
                   '" data-lightbox-caption="' +
                   escapeHtml(screen.caption || project.name) +
+                  '" data-lightbox-index="' +
+                  escapeHtml(idx + 1) +
                   '">' +
                   '<img src="' +
                   escapeHtml(sanitizeHref(screen.src)) +
@@ -566,6 +630,13 @@ window.MeoUViews = (function () {
 
     var features = Array.isArray(project.features) ? project.features : [];
     var specs = Array.isArray(project.specs) ? project.specs : [];
+    var releaseNotes = Array.isArray(project.releaseNotes)
+      ? project.releaseNotes
+      : [];
+    var installGuide =
+      pd.installGuides && pd.installGuides[project.installType]
+        ? pd.installGuides[project.installType]
+        : null;
     var legalNote =
       project.legal && project.legal.usageScope
         ? i18n.formatTemplate(pd.legalFootnote, {
@@ -597,10 +668,10 @@ window.MeoUViews = (function () {
           "</span>") +
       "</div>" +
       '<div class="pd-meta-line">' +
-      '<span class="status-badge ' +
-      statusMeta.className +
+      '<span class="category-badge ' +
+      catMeta.className +
       '">' +
-      escapeHtml(statusMeta.label) +
+      escapeHtml(catMeta.label) +
       "</span>" +
       (project.version
         ? '<span class="pd-version tabular">' +
@@ -609,6 +680,11 @@ window.MeoUViews = (function () {
         : "") +
       (project.platform
         ? '<span class="pd-version">' + escapeHtml(project.platform) + "</span>"
+        : "") +
+      (pDict.freePersonal
+        ? '<span class="pd-version pd-version-free">' +
+          escapeHtml(pDict.freePersonal) +
+          "</span>"
         : "") +
       "</div>" +
       '<h1 class="pd-title">' +
@@ -634,16 +710,6 @@ window.MeoUViews = (function () {
           '" class="text-link" target="_blank" rel="noopener noreferrer">' +
           '<span class="text-link-label">' +
           escapeHtml(project.websiteLabel || "Website") +
-          "</span>" +
-          '<span class="text-link-arrow" aria-hidden="true">›</span>' +
-          "</a>"
-        : "") +
-      (safeRepo
-        ? '<a href="' +
-          escapeHtml(safeRepo) +
-          '" class="text-link text-link-mono" target="_blank" rel="noopener noreferrer">' +
-          '<span class="text-link-label">' +
-          escapeHtml(m.githubLink || "GitHub") +
           "</span>" +
           '<span class="text-link-arrow" aria-hidden="true">›</span>' +
           "</a>"
@@ -691,6 +757,69 @@ window.MeoUViews = (function () {
           "</div>" +
           "</div>"
         : "") +
+      (installGuide || releaseNotes.length > 0
+        ? '<div class="pd-guidance-grid">' +
+          (installGuide
+            ? '<div class="pd-info-panel">' +
+              '<div class="pd-panel-eyebrow">' +
+              escapeHtml(pd.installTitle || "Installation") +
+              "</div>" +
+              '<h3 class="pd-panel-title">' +
+              escapeHtml(installGuide.title) +
+              "</h3>" +
+              (installGuide.note
+                ? '<p class="pd-panel-note">' +
+                  escapeHtml(installGuide.note) +
+                  "</p>"
+                : "") +
+              '<ol class="pd-step-list">' +
+              (installGuide.steps || [])
+                .map(function (step, idx) {
+                  return (
+                    '<li class="pd-step-item">' +
+                    '<span class="pd-step-num tabular">' +
+                    escapeHtml(idx + 1) +
+                    "</span>" +
+                    "<span>" +
+                    escapeHtml(step) +
+                    "</span>" +
+                    "</li>"
+                  );
+                })
+                .join("") +
+              "</ol>" +
+              "</div>"
+            : "") +
+          (releaseNotes.length > 0
+            ? '<div class="pd-info-panel">' +
+              '<div class="pd-panel-eyebrow">' +
+              escapeHtml(pd.releaseTitle || "Latest release") +
+              "</div>" +
+              '<div class="pd-release-head">' +
+              '<h3 class="pd-panel-title tabular">' +
+              escapeHtml(project.version || "") +
+              "</h3>" +
+              (project.releaseDate
+                ? '<span class="pd-release-date tabular">' +
+                  escapeHtml(
+                    i18n.formatTemplate(pd.releasedOn || "{date}", {
+                      date: formatDate(project.releaseDate)
+                    })
+                  ) +
+                  "</span>"
+                : "") +
+              "</div>" +
+              '<ul class="pd-bullet-list">' +
+              releaseNotes
+                .map(function (note) {
+                  return '<li class="pd-bullet-item">' + escapeHtml(note) + "</li>";
+                })
+                .join("") +
+              "</ul>" +
+              "</div>"
+            : "") +
+          "</div>"
+        : "") +
       (specs.length > 0
         ? '<div class="pd-specs-wrap">' +
           '<h2 class="pd-subsection-heading">' +
@@ -711,16 +840,43 @@ window.MeoUViews = (function () {
               );
             })
             .join("") +
+          '<div class="pd-spec-row">' +
+          "<dt>" +
+          escapeHtml(pd.licenseLabel || "License & pricing") +
+          "</dt>" +
+          '<dd class="pd-spec-inline">' +
+          "<span>" +
+          escapeHtml(pd.licenseValue || "") +
+          "</span> " +
+          '<a href="' +
+          escapeHtml(routeHref("support")) +
+          '" class="inline-email-link" data-route="support">' +
+          escapeHtml(pd.licensingLink || "Commercial licensing") +
+          " ›</a>" +
+          "</dd>" +
+          "</div>" +
           (project.contactEmail
             ? '<div class="pd-spec-row">' +
               "<dt>" +
               escapeHtml(pd.supportLabel || "Support") +
               "</dt>" +
-              '<dd><a href="mailto:' +
+              '<dd class="pd-spec-email-row">' +
+              '<a href="mailto:' +
               escapeHtml(project.contactEmail) +
               '" class="inline-email-link">' +
               escapeHtml(project.contactEmail) +
-              "</a></dd>" +
+              "</a>" +
+              '<button type="button" class="btn-subtle btn-copy-xs" data-copy-text="' +
+              escapeHtml(project.contactEmail) +
+              '" data-copy-label="' +
+              escapeHtml(project.contactEmail) +
+              '">' +
+              window.MeoUIcons.copy +
+              "<span>" +
+              escapeHtml(pd.copyEmailBtn || "Copy") +
+              "</span>" +
+              "</button>" +
+              "</dd>" +
               "</div>"
             : "") +
           "</dl>" +
@@ -762,6 +918,227 @@ window.MeoUViews = (function () {
       escapeHtml(pd.legalLink || "License & privacy details") +
       " ›</a>" +
       "</p>" +
+      "</div>" +
+      "</div>" +
+      "</section>"
+    );
+  }
+
+  function renderSupport(studio) {
+    var s = getI18n().getDict().support || {};
+    var plans = Array.isArray(s.plans) ? s.plans : [];
+    var guides = Array.isArray(s.guides) ? s.guides : [];
+    var faqs = Array.isArray(s.faqs) ? s.faqs : [];
+    var legalEmail = studio.legalEmail || "legal@meou.com";
+    var generalEmail = studio.generalEmail || "meoustudio@meou.com";
+
+    return (
+      '<section class="page-header">' +
+      '<div class="container">' +
+      '<h1 class="page-title">' +
+      escapeHtml(s.title || "Support & Licensing") +
+      "</h1>" +
+      '<p class="page-lead">' +
+      escapeHtml(s.lead || "") +
+      "</p>" +
+      "</div>" +
+      "</section>" +
+      '<section class="section-band section-band-subtle">' +
+      '<div class="container">' +
+      '<div class="support-block-head">' +
+      '<h2 class="pd-subsection-heading">' +
+      escapeHtml(s.licensingTitle || "Licensing") +
+      "</h2>" +
+      '<p class="support-block-sub">' +
+      escapeHtml(s.licensingSub || "") +
+      "</p>" +
+      "</div>" +
+      '<div class="license-plans-grid">' +
+      plans
+        .map(function (plan) {
+          var isCommercial = plan.ctaType === "commercial-email";
+          return (
+            '<article class="license-plan-card' +
+            (isCommercial ? " license-plan-card-accent" : "") +
+            '">' +
+            '<div class="license-plan-top">' +
+            '<span class="category-badge ' +
+            (isCommercial ? "category-office" : "category-utility") +
+            '">' +
+            escapeHtml(plan.badge || "") +
+            "</span>" +
+            '<h3 class="license-plan-title">' +
+            escapeHtml(plan.title || "") +
+            "</h3>" +
+            '<div class="license-plan-price">' +
+            escapeHtml(plan.price || "") +
+            "</div>" +
+            '<p class="license-plan-price-note">' +
+            escapeHtml(plan.priceNote || "") +
+            "</p>" +
+            "</div>" +
+            '<p class="license-plan-desc">' +
+            escapeHtml(plan.description || "") +
+            "</p>" +
+            '<ul class="license-plan-features">' +
+            (plan.features || [])
+              .map(function (feat) {
+                return (
+                  '<li class="license-plan-feature">' +
+                  '<span class="license-check-icon" aria-hidden="true">' +
+                  window.MeoUIcons.check +
+                  "</span>" +
+                  "<span>" +
+                  escapeHtml(feat) +
+                  "</span>" +
+                  "</li>"
+                );
+              })
+              .join("") +
+            "</ul>" +
+            '<div class="license-plan-actions">' +
+            (isCommercial
+              ? '<a href="mailto:' +
+                escapeHtml(legalEmail) +
+                '" class="btn-primary">' +
+                escapeHtml(plan.ctaLabel || "Contact") +
+                "</a>" +
+                '<button type="button" class="btn-subtle" data-copy-text="' +
+                escapeHtml(legalEmail) +
+                '" data-copy-label="' +
+                escapeHtml(legalEmail) +
+                '">' +
+                window.MeoUIcons.copy +
+                "<span>" +
+                escapeHtml(s.copyLegalBtn || legalEmail) +
+                "</span>" +
+                "</button>"
+              : '<a href="' +
+                escapeHtml(routeHref(plan.ctaRoute || "products")) +
+                '" class="btn-outline" data-route="' +
+                escapeHtml(plan.ctaRoute || "products") +
+                '">' +
+                escapeHtml(plan.ctaLabel || "Browse products") +
+                "</a>") +
+            "</div>" +
+            "</article>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      "</div>" +
+      "</section>" +
+      '<section class="section-band">' +
+      '<div class="container">' +
+      '<div class="support-block-head">' +
+      '<h2 class="pd-subsection-heading">' +
+      escapeHtml(s.installTitle || "Installation guides") +
+      "</h2>" +
+      '<p class="support-block-sub">' +
+      escapeHtml(s.installSub || "") +
+      "</p>" +
+      "</div>" +
+      '<div class="pd-guidance-grid pd-guidance-grid-flush">' +
+      guides
+        .map(function (guide) {
+          return (
+            '<div class="pd-info-panel">' +
+            '<div class="pd-panel-eyebrow">' +
+            escapeHtml(guide.badge || "") +
+            "</div>" +
+            '<h3 class="pd-panel-title">' +
+            escapeHtml(guide.title || "") +
+            "</h3>" +
+            (guide.summary
+              ? '<p class="pd-panel-note">' + escapeHtml(guide.summary) + "</p>"
+              : "") +
+            '<ol class="pd-step-list">' +
+            (guide.steps || [])
+              .map(function (step, idx) {
+                return (
+                  '<li class="pd-step-item">' +
+                  '<span class="pd-step-num tabular">' +
+                  escapeHtml(idx + 1) +
+                  "</span>" +
+                  "<span>" +
+                  escapeHtml(step) +
+                  "</span>" +
+                  "</li>"
+                );
+              })
+              .join("") +
+            "</ol>" +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      "</div>" +
+      "</section>" +
+      '<section class="section-band section-band-subtle">' +
+      '<div class="container">' +
+      '<div class="faq-wrap">' +
+      '<h2 class="pd-subsection-heading">' +
+      escapeHtml(s.faqTitle || "FAQ") +
+      "</h2>" +
+      '<div class="faq-list">' +
+      faqs
+        .map(function (item, index) {
+          return (
+            '<details class="faq-item"' +
+            (index === 0 ? " open" : "") +
+            ">" +
+            '<summary class="faq-summary">' +
+            '<span class="faq-question">' +
+            escapeHtml(item.q) +
+            "</span>" +
+            '<span class="faq-chevron" aria-hidden="true">' +
+            window.MeoUIcons.chevronDown +
+            "</span>" +
+            "</summary>" +
+            '<p class="faq-answer">' +
+            escapeHtml(item.a) +
+            "</p>" +
+            "</details>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      "</div>" +
+      '<div class="support-contact-bar">' +
+      "<div>" +
+      '<h3 class="support-contact-title">' +
+      escapeHtml(s.contactTitle || "Need help?") +
+      "</h3>" +
+      '<p class="support-contact-sub">' +
+      escapeHtml(s.contactSub || "") +
+      "</p>" +
+      "</div>" +
+      '<div class="support-contact-actions">' +
+      '<a href="mailto:' +
+      escapeHtml(generalEmail) +
+      '" class="btn-primary">' +
+      escapeHtml(s.generalEmailCta || generalEmail) +
+      "</a>" +
+      '<button type="button" class="btn-subtle" data-copy-text="' +
+      escapeHtml(generalEmail) +
+      '" data-copy-label="' +
+      escapeHtml(generalEmail) +
+      '">' +
+      window.MeoUIcons.copy +
+      "<span>" +
+      escapeHtml(generalEmail) +
+      "</span>" +
+      "</button>" +
+      '<a href="' +
+      escapeHtml(routeHref("about")) +
+      '" class="text-link text-link-sm" data-route="about">' +
+      '<span class="text-link-label">' +
+      escapeHtml(s.allEmailsLink || "All emails") +
+      "</span>" +
+      '<span class="text-link-arrow" aria-hidden="true">›</span>' +
+      "</a>" +
+      "</div>" +
       "</div>" +
       "</div>" +
       "</section>"
@@ -883,9 +1260,10 @@ window.MeoUViews = (function () {
     );
   }
 
-  function renderLegalDossier(project) {
+  function renderLegalDossier(project, studio) {
     var i18n = getI18n();
     var l = i18n.getDict().legal || {};
+    var legalEmail = (studio && studio.legalEmail) || "legal@meou.com";
 
     if (!project) {
       return (
@@ -898,7 +1276,7 @@ window.MeoUViews = (function () {
     }
 
     var legal = project.legal || {};
-    var statusMeta = getStatusMeta(project.status);
+    var catMeta = getCategoryMeta(project.category);
     var appEmail = legal.contactEmail || project.contactEmail || "";
     var legalSections = [
       {
@@ -948,10 +1326,10 @@ window.MeoUViews = (function () {
       '<div class="legal-dossier-head">' +
       "<div>" +
       '<div class="modal-meta-row">' +
-      '<span class="status-badge ' +
-      statusMeta.className +
+      '<span class="category-badge ' +
+      catMeta.className +
       '">' +
-      escapeHtml(statusMeta.label) +
+      escapeHtml(catMeta.label) +
       "</span>" +
       (project.version
         ? '<span class="modal-version tabular">' +
@@ -1045,8 +1423,12 @@ window.MeoUViews = (function () {
       "</span>" +
       "</button>" +
       '<div class="legal-action-links">' +
-      '<a href="mailto:legal.meoustudio@meou.com" class="text-link text-link-sm text-link-mono">' +
-      '<span class="text-link-label">legal.meoustudio@meou.com</span>' +
+      '<a href="mailto:' +
+      escapeHtml(legalEmail) +
+      '" class="text-link text-link-sm text-link-mono">' +
+      '<span class="text-link-label">' +
+      escapeHtml(legalEmail) +
+      "</span>" +
       "</a>" +
       '<a href="' +
       escapeHtml(routeHref("terms")) +
@@ -1062,8 +1444,10 @@ window.MeoUViews = (function () {
     );
   }
 
-  function renderLegal(projects, selectedId) {
-    var l = getI18n().getDict().legal || {};
+  function renderLegal(projects, selectedId, studio) {
+    var dict = getI18n().getDict();
+    var l = dict.legal || {};
+    var pDict = dict.products || {};
     var selectedProject =
       projects.find(function (item) {
         return item.id === selectedId;
@@ -1073,17 +1457,17 @@ window.MeoUViews = (function () {
       '<section class="page-header">' +
       '<div class="container">' +
       '<h1 class="page-title">' +
-      escapeHtml(l.title || "Project Legal") +
+      escapeHtml(l.title || "Product Legal") +
       "</h1>" +
       '<p class="page-lead">' +
       escapeHtml(l.lead || "") +
       "</p>" +
       "</div>" +
       "</section>" +
-      '<section class="container">' +
+      '<section class="container legal-page-wrap">' +
       '<div class="legal-layout">' +
       '<aside class="legal-sidebar" aria-label="' +
-      escapeHtml(l.selectProjectAria || "Select project") +
+      escapeHtml(l.selectProjectAria || "Select product") +
       '">' +
       projects
         .map(function (project) {
@@ -1130,45 +1514,47 @@ window.MeoUViews = (function () {
         .join("") +
       "</aside>" +
       '<div id="legal-dossier-wrap">' +
-      renderLegalDossier(selectedProject) +
+      renderLegalDossier(selectedProject, studio) +
       "</div>" +
       "</div>" +
+      (pDict.gridFootnote
+        ? '<p class="grid-footnote">' + escapeHtml(pDict.gridFootnote) + "</p>"
+        : "") +
       "</section>"
     );
   }
 
-  function renderTerms(studio) {
+  function renderArticleWithToc(docData, labels, idPrefix) {
     var i18n = getI18n();
-    var tDict = i18n.getDict().terms || {};
-    var terms = studio.terms;
+    var sections = Array.isArray(docData.sections) ? docData.sections : [];
 
     return (
       '<section class="page-header">' +
       '<div class="container">' +
       '<h1 class="page-title">' +
-      escapeHtml(terms.title) +
+      escapeHtml(docData.title) +
       "</h1>" +
       '<p class="page-lead">' +
-      escapeHtml(terms.lead) +
+      escapeHtml(docData.lead) +
       "</p>" +
       "</div>" +
       "</section>" +
       '<section class="container">' +
       '<div class="terms-layout">' +
       '<aside class="terms-toc" aria-label="' +
-      escapeHtml(tDict.tocAria || "Contents") +
+      escapeHtml(labels.tocAria || "Contents") +
       '">' +
       '<div class="terms-toc-title">' +
-      escapeHtml(tDict.tocTitle || "Contents") +
+      escapeHtml(labels.tocTitle || "Contents") +
       "</div>" +
       '<ul class="terms-toc-list">' +
-      terms.sections
+      sections
         .map(function (section, index) {
           return (
             '<li><button type="button" class="terms-toc-link' +
             (index === 0 ? " active" : "") +
-            '" data-scroll-section="terms-' +
-            escapeHtml(section.id) +
+            '" data-scroll-section="' +
+            escapeHtml(idPrefix + "-" + section.id) +
             '">' +
             escapeHtml(index + 1) +
             ". " +
@@ -1182,16 +1568,16 @@ window.MeoUViews = (function () {
       '<div class="terms-article">' +
       '<div class="terms-updated-bar tabular">' +
       escapeHtml(
-        i18n.formatTemplate(tDict.lastUpdated, {
-          date: formatDate(terms.lastUpdated)
+        i18n.formatTemplate(labels.lastUpdated, {
+          date: formatDate(docData.lastUpdated)
         })
       ) +
       "</div>" +
-      terms.sections
+      sections
         .map(function (section, index) {
           return (
-            '<section class="terms-section" id="terms-' +
-            escapeHtml(section.id) +
+            '<section class="terms-section" id="' +
+            escapeHtml(idPrefix + "-" + section.id) +
             '">' +
             '<div class="terms-section-head">' +
             '<span class="terms-section-num tabular">' +
@@ -1210,6 +1596,16 @@ window.MeoUViews = (function () {
       "</div>" +
       "</section>"
     );
+  }
+
+  function renderTerms(studio) {
+    var tDict = getI18n().getDict().terms || {};
+    return renderArticleWithToc(studio.terms, tDict, "terms");
+  }
+
+  function renderPrivacy(studio) {
+    var pDict = getI18n().getDict().privacy || {};
+    return renderArticleWithToc(studio.privacy, pDict, "privacy");
   }
 
   function renderAbout(studio, projects) {
@@ -1403,47 +1799,15 @@ window.MeoUViews = (function () {
       "</div>" +
       "<div>" +
       '<div class="footer-col-title">' +
-      escapeHtml(f.navTitle || "Navigation") +
-      "</div>" +
-      '<ul class="footer-links">' +
-      '<li><a href="' +
-      escapeHtml(routeHref("home")) +
-      '" data-route="home">' +
-      escapeHtml(n.home || "Home") +
-      "</a></li>" +
-      '<li><a href="' +
-      escapeHtml(routeHref("products")) +
-      '" data-route="products">' +
-      escapeHtml(n.products || "Products") +
-      "</a></li>" +
-      '<li><a href="' +
-      escapeHtml(routeHref("legal")) +
-      '" data-route="legal">' +
-      escapeHtml(n.legalFull || "Project Legal") +
-      "</a></li>" +
-      '<li><a href="' +
-      escapeHtml(routeHref("terms")) +
-      '" data-route="terms">' +
-      escapeHtml(n.termsFull || "Terms") +
-      "</a></li>" +
-      '<li><a href="' +
-      escapeHtml(routeHref("about")) +
-      '" data-route="about">' +
-      escapeHtml(n.aboutFull || "About") +
-      "</a></li>" +
-      "</ul>" +
-      "</div>" +
-      "<div>" +
-      '<div class="footer-col-title">' +
-      escapeHtml(f.legalTitle || "Legal") +
+      escapeHtml(f.productsTitle || "Products") +
       "</div>" +
       '<ul class="footer-links">' +
       projects
         .map(function (project) {
           return (
             '<li><a href="' +
-            escapeHtml(routeHref("legal", project.id)) +
-            '" data-route="legal" data-project-id="' +
+            escapeHtml(routeHref("product", project.id)) +
+            '" data-route="product" data-project-id="' +
             escapeHtml(project.id) +
             '">' +
             escapeHtml(project.name) +
@@ -1451,6 +1815,43 @@ window.MeoUViews = (function () {
           );
         })
         .join("") +
+      "</ul>" +
+      "</div>" +
+      "<div>" +
+      '<div class="footer-col-title">' +
+      escapeHtml(f.resourcesTitle || "Resources & legal") +
+      "</div>" +
+      '<ul class="footer-links">' +
+      '<li><a href="' +
+      escapeHtml(routeHref("products")) +
+      '" data-route="products">' +
+      escapeHtml(n.products || "Products") +
+      "</a></li>" +
+      '<li><a href="' +
+      escapeHtml(routeHref("support")) +
+      '" data-route="support">' +
+      escapeHtml(n.supportFull || "Support & Licensing") +
+      "</a></li>" +
+      '<li><a href="' +
+      escapeHtml(routeHref("about")) +
+      '" data-route="about">' +
+      escapeHtml(n.aboutFull || "About & Contact") +
+      "</a></li>" +
+      '<li><a href="' +
+      escapeHtml(routeHref("privacy")) +
+      '" data-route="privacy">' +
+      escapeHtml(n.privacyFull || "Privacy Policy") +
+      "</a></li>" +
+      '<li><a href="' +
+      escapeHtml(routeHref("terms")) +
+      '" data-route="terms">' +
+      escapeHtml(n.termsFull || "Terms & Conditions") +
+      "</a></li>" +
+      '<li><a href="' +
+      escapeHtml(routeHref("legal")) +
+      '" data-route="legal">' +
+      escapeHtml(n.legalFull || "Product Legal") +
+      "</a></li>" +
       "</ul>" +
       "</div>" +
       "<div>" +
@@ -1487,11 +1888,25 @@ window.MeoUViews = (function () {
         })
       ) +
       "</span>" +
-      '<span><a href="' +
+      '<span class="footer-bottom-links">' +
+      '<a href="' +
+      escapeHtml(routeHref("privacy")) +
+      '" data-route="privacy">' +
+      escapeHtml(f.privacyLink || "Privacy Policy") +
+      "</a>" +
+      '<span aria-hidden="true">·</span>' +
+      '<a href="' +
       escapeHtml(routeHref("terms")) +
       '" data-route="terms">' +
-      escapeHtml(f.termsLink || "Terms") +
-      "</a></span>" +
+      escapeHtml(f.termsLink || "Terms & Conditions") +
+      "</a>" +
+      '<span aria-hidden="true">·</span>' +
+      '<a href="' +
+      escapeHtml(routeHref("legal")) +
+      '" data-route="legal">' +
+      escapeHtml(f.legalLink || "Product Legal") +
+      "</a>" +
+      "</span>" +
       "</div>" +
       "</div>"
     );
@@ -1502,20 +1917,21 @@ window.MeoUViews = (function () {
     sanitizeHref: sanitizeHref,
     routeHref: routeHref,
     isExternalHttp: isExternalHttp,
-    isPlaceholderLink: isPlaceholderLink,
     formatDate: formatDate,
-    getStatusMeta: getStatusMeta,
+    getCategoryMeta: getCategoryMeta,
     renderBrandLogo: renderBrandLogo,
     renderProjectVisual: renderProjectVisual,
     renderHome: renderHome,
     renderProducts: renderProducts,
     renderProductsGrid: renderProductsGrid,
     renderProductDetail: renderProductDetail,
+    renderSupport: renderSupport,
     renderUninstall: renderUninstall,
     renderNotFound: renderNotFound,
     renderLegal: renderLegal,
     renderLegalDossier: renderLegalDossier,
     renderTerms: renderTerms,
+    renderPrivacy: renderPrivacy,
     renderAbout: renderAbout,
     renderFooter: renderFooter
   };

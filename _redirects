@@ -10,3 +10,13 @@
 /th-th/* /index.html 200
 /fr-fr /index.html 200
 /fr-fr/* /index.html 200
+/home /index.html 200
+/products /index.html 200
+/products/* /index.html 200
+/support /index.html 200
+/privacy /index.html 200
+/legal /index.html 200
+/legal/* /index.html 200
+/terms /index.html 200
+/about /index.html 200
+/uninstall/* /index.html 200
